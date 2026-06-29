@@ -1,0 +1,45 @@
+.card {
+  background: var(--color-ink);
+  color: var(--text-on-ink);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.label {
+  margin-top: 1.25rem;
+  font-size: var(--step-small);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.email {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: var(--step-h2);
+  letter-spacing: var(--track-h2);
+  font-weight: 700;
+  color: var(--color-shell);
+  word-break: break-word;
+}
+.email:hover { color: var(--color-gold-light); }
+
+.phone {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--step-h3);
+  font-weight: 700;
+  color: var(--color-shell);
+}
+.phone:hover { color: var(--color-gold-light); }
+
+.note {
+  margin-top: 1rem;
+  color: color-mix(in srgb, var(--color-shell) 78%, transparent);
+}
+
+.hours {
+  margin-top: 0.4rem;
+  font-size: var(--step-small);
+  color: color-mix(in srgb, var(--color-shell) 55%, transparent);
+}

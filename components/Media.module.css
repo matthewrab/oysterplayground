@@ -1,0 +1,43 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-ink);
+  aspect-ratio: 3 / 4;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Duotone toward Ink for real imagery (§9). */
+.duotone .img {
+  filter: grayscale(1) contrast(1.05) brightness(0.95);
+  mix-blend-mode: luminosity;
+}
+
+/* Tonal placeholder in the Ink family. */
+.placeholder {
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--color-ink) 100%, transparent),
+      color-mix(in srgb, var(--color-ink) calc(100% - var(--tone, 14%)), var(--color-slate)));
+  display: grid;
+  place-items: center;
+}
+
+.initials {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--color-shell) 38%, transparent);
+}
+
+/* A single quiet gold-disc mark for non-portrait placeholders. */
+.mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  opacity: 0.85;
+}

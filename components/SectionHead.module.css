@@ -1,0 +1,28 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-bottom: var(--space-block);
+}
+
+.center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.center .lead { max-width: 46ch; }
+.center .rule { margin-inline: auto; }
+
+.rule { margin-bottom: 1.25rem; }
+
+.title { max-width: 20ch; margin-top: 0.75rem; }
+
+.intro {
+  margin-top: 1rem;
+  max-width: var(--maxw-prose);
+  font-size: var(--step-lead);
+}
+
+.link { flex-shrink: 0; padding-bottom: 0.5rem; }

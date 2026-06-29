@@ -1,0 +1,115 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background: var(--color-ink);
+  color: var(--text-on-ink);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-bottom: clamp(4rem, 12vh, 8rem);
+}
+
+.media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+
+/* YouTube embed can't object-fit, so size the iframe to fully cover the hero
+   by overscanning to a 16:9 box larger than the viewport and centering it. */
+.frame { position: absolute; inset: 0; }
+.video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+  border: 0;
+  pointer-events: none;
+}
+
+/* Static Ink poster for reduced-motion / no-JS. */
+.poster {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink) url('/img/hero-poster.jpg') center / cover no-repeat;
+}
+
+/* Ink scrim — denser toward the bottom/left so the headline always clears AA. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-ink) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 70%, transparent) 45%,
+      color-mix(in srgb, var(--color-ink) 52%, transparent) 100%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-ink) 55%, transparent) 0%,
+      transparent 60%
+    );
+}
+
+.pattern { z-index: 1; opacity: 0.9; }
+
+.inner { position: relative; z-index: 2; width: 100%; }
+
+.eyebrow {
+  font-size: var(--step-small);
+  font-weight: 700;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-shell) 75%, transparent);
+  margin-bottom: 1.5rem;
+}
+
+.headline {
+  max-width: 16ch;
+  color: var(--color-shell);
+}
+
+.lead {
+  font-size: var(--step-lead);
+  margin-top: 1.75rem;
+  max-width: 40ch;
+  color: color-mix(in srgb, var(--color-shell) 88%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 2.5rem;
+}
+
+/* Quiet scroll affordance */
+.scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 26px;
+  height: 42px;
+  border: 1px solid color-mix(in srgb, var(--color-shell) 40%, transparent);
+  border-radius: 999px;
+  display: grid;
+  place-items: start center;
+  padding-top: 8px;
+}
+.scroll span {
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--color-gold);
+  animation: drop 1.8s var(--ease) infinite;
+}
+@keyframes drop {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll { display: none; }
+}

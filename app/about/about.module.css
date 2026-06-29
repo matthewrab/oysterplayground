@@ -1,0 +1,90 @@
+/* About — opening combines the page title with the positioning statement. */
+.opening {
+  padding-block: clamp(3.5rem, 9vh, 6.5rem) clamp(2.5rem, 6vh, 4rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.eyebrow {
+  font-size: var(--step-small);
+  font-weight: 700;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  max-width: 20ch;
+  font-weight: 700;
+}
+
+.lede {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.support {
+  font-size: var(--step-lead);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: var(--maxw-prose);
+}
+
+.disciplines {
+  align-self: start;
+}
+.disciplinesLabel {
+  font-size: var(--step-small);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.disciplines ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.disciplines li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 700;
+  font-size: var(--step-body);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  flex-shrink: 0;
+}
+.servicesLink {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: var(--step-small);
+  font-weight: 700;
+}
+.servicesLink:hover { color: var(--color-slate); }
+
+/* Team + close — tighter than the default section rhythm. */
+.team { padding-block: clamp(2.5rem, 6vh, 4rem); }
+.close { padding-block: clamp(1.5rem, 4vh, 2.5rem) clamp(3rem, 7vh, 5rem); }
+
+.closeInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .lede {
+    grid-template-columns: 1.6fr 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+}

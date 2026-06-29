@@ -1,0 +1,58 @@
+/* Centered, on-brand error-boundary layout. Lead with space. */
+.wrap {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: var(--space-section);
+  gap: var(--space-block);
+}
+
+.code {
+  font-size: var(--step-small);
+  font-weight: 700;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.title {
+  max-width: var(--maxw-prose);
+}
+
+.body {
+  max-width: var(--maxw-prose);
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-block);
+  align-items: center;
+  justify-content: center;
+}
+
+/* Reset control — thin Ink-bordered button, mirrors the bordered CTA. */
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: var(--step-small);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.reset:hover {
+  background: var(--color-ink);
+  color: var(--color-shell);
+}

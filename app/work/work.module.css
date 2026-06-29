@@ -1,0 +1,8 @@
+.grid {
+  margin-top: var(--space-block);
+}
+
+.empty {
+  margin-top: var(--space-block);
+  max-width: var(--maxw-prose);
+}

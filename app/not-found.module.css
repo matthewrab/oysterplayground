@@ -1,0 +1,36 @@
+/* Centered, on-brand 404 / error layout (T6 — minimal). Lead with space. */
+.wrap {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: var(--space-section);
+  gap: var(--space-block);
+}
+
+.code {
+  font-size: var(--step-small);
+  font-weight: 700;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.title {
+  max-width: var(--maxw-prose);
+}
+
+.body {
+  max-width: var(--maxw-prose);
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-block);
+  align-items: center;
+  justify-content: center;
+}

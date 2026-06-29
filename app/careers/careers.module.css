@@ -1,0 +1,28 @@
+.section { padding-block: clamp(2.5rem, 6vh, 4rem) clamp(3rem, 8vh, 5rem); }
+
+.body { max-width: var(--maxw-prose); }
+.body > * + * { margin-top: 1.1rem; }
+
+.body p {
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.lead {
+  font-size: var(--step-h3);
+  letter-spacing: var(--track-h3);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.email {
+  display: inline-block;
+  margin-top: 1.75rem;
+  font-size: var(--step-h2);
+  letter-spacing: var(--track-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+  word-break: break-word;
+}
+.email:hover { color: var(--color-slate); }

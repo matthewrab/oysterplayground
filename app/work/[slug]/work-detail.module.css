@@ -1,0 +1,43 @@
+.hero {
+  max-width: var(--maxw-content);
+}
+
+.blocks {
+  display: grid;
+  gap: var(--space-block);
+  margin-top: var(--space-block);
+  max-width: var(--maxw-prose);
+}
+
+.block .copy {
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-block);
+  margin-top: var(--space-block);
+  padding-top: var(--space-block);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.metric .value {
+  margin-top: 1rem;
+  font-size: var(--step-h2);
+  letter-spacing: var(--track-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+}
+
+.metricLabel {
+  margin-top: 0.5rem;
+  font-size: var(--step-small);
+}
+
+@media (min-width: 640px) {
+  .metrics {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+}

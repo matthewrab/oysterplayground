@@ -1,0 +1,14 @@
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.prose p {
+  font-size: var(--step-body);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+.prose p:first-child {
+  font-size: var(--step-lead);
+  color: var(--text-primary);
+}

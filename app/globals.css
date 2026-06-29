@@ -1,0 +1,229 @@
+/* ============================================================
+   Oyster Group — Brand tokens & base styles
+   Authoritative token set per CLAUDE.md §3. Style everything
+   through these. No raw hex / font literals in components.
+   ============================================================ */
+
+:root {
+  /* ---- CORE PALETTE ---- */
+  --color-ink:        #141414;
+  --color-shell:      #F6F4EE;
+  --color-gold:       #F7CA0F;
+  --color-gold-light: #FFDD4D;
+
+  /* ---- NEUTRALS ---- */
+  --color-paper:      #FFFFFF;
+  --color-slate:      #565550;
+  --color-slate-2:    #8C887E;
+  --color-line:       #DEDAD0;
+
+  /* ---- SEMANTIC ALIASES (use these in components) ---- */
+  --bg-page:          var(--color-shell);
+  --bg-surface:       var(--color-paper);
+  --bg-inverse:       var(--color-ink);      /* high-contrast block (buttons) — flips in dark */
+  --text-on-inverse:  var(--color-shell);    /* text on --bg-inverse — flips in dark */
+  --text-primary:     var(--color-ink);
+  --text-secondary:   var(--color-slate);
+  --text-muted:       var(--color-slate-2);
+  --text-on-ink:      var(--color-shell);    /* shell text on the fixed Ink "cover" bands (constant) */
+  --accent:           var(--color-gold);
+  --accent-hover:     var(--color-gold-light);
+  --border-hairline:  var(--color-line);
+  color-scheme: light;
+
+  /* ---- TYPE: Arial only, weights 400 / 700 ---- */
+  --font-sans: Arial, "Helvetica Neue", Helvetica, system-ui, sans-serif;
+
+  /* ---- TYPE SCALE (fluid) ---- */
+  --step-display: clamp(2.5rem, 5.5vw, 3.375rem);
+  --track-display: -0.035em;  --lh-display: 1.0;
+  --step-h2: clamp(1.625rem, 3vw, 1.875rem);
+  --track-h2: -0.015em;       --lh-h2: 1.08;
+  --step-h3: clamp(1.125rem, 1.8vw, 1.3125rem);
+  --track-h3: -0.01em;
+  --step-lead:  clamp(1.0625rem, 1.4vw, 1.25rem);
+  --step-body:  1rem;
+  --step-small: 0.875rem;
+  --label-track: 0.18em;
+
+  /* ---- SPACING (lead with space) ---- */
+  --space-section: clamp(5rem, 12vh, 10rem);
+  --space-block:   clamp(2rem, 5vw, 4rem);
+  --gutter:        clamp(1.25rem, 5vw, 3rem);
+  --maxw-content:  72rem;
+  --maxw-prose:    42rem;
+
+  /* ---- DEVICES ---- */
+  --rule-gold-height: 4px;
+  --rule-gold-width:  3rem;
+
+  /* ---- MOTION ---- */
+  --ease:     cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-slow: 600ms;
+}
+
+/* ---------------- Dark mode ----------------
+   Flip only the page/surface/text tokens. The fixed Ink "cover" surfaces
+   (hero, crisis bands, footer, modals) use --color-ink directly and stay dark
+   in both modes; --bg-inverse / --text-on-inverse invert so primary buttons
+   read correctly. --color-ink/-shell/-gold and --text-on-ink are constant. */
+:root[data-theme='dark'] {
+  --bg-page:          #100f0e;
+  --bg-surface:       #1c1b18;
+  --bg-inverse:       var(--color-shell);
+  --text-on-inverse:  var(--color-ink);
+  --text-primary:     var(--color-shell);
+  --text-secondary:   #c9c5bb;
+  --text-muted:       #908c82;
+  --border-hairline:  rgba(246, 244, 238, 0.14);
+  color-scheme: dark;
+}
+
+/* ---------------- Reset / base ---------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--step-body);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-page);          /* always Shell — never pure white */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+img, picture, svg, video, canvas { display: block; max-width: 100%; }
+
+input, button, textarea, select { font: inherit; color: inherit; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4 { font-weight: 700; }
+
+ul, ol { list-style: none; padding: 0; }
+
+/* ---------------- Layout primitives ---------------- */
+.container {
+  width: 100%;
+  max-width: var(--maxw-content);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.prose { max-width: var(--maxw-prose); }
+
+.section { padding-block: var(--space-section); }
+
+/* Responsive card grids — 1-col mobile, scaling up (§8). */
+.grid { display: grid; gap: var(--space-block); }
+.grid-2 { grid-template-columns: 1fr; }
+.grid-3 { grid-template-columns: 1fr; }
+.grid-4 { grid-template-columns: repeat(2, 1fr); }
+.grid-tight { gap: clamp(1.25rem, 3vw, 2rem); }
+
+@media (min-width: 640px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Full-bleed breakout (Ink bands, hero) */
+.bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* ---------------- Brand devices ---------------- */
+/* Gold dot — trailing full stop closing a statement (§5.2).
+   Arial's period is squarish; render the dot in a serif (Georgia) so it is
+   always a round dot, never a square. The gold dot must read as a circle. */
+.gold-dot {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Gold rule — short horizontal accent (§5.3) */
+.gold-rule {
+  width: var(--rule-gold-width);
+  height: var(--rule-gold-height);
+  background: var(--accent);
+  border: 0;
+  border-radius: 2px;
+}
+
+/* Hairline divider — structural (§9) */
+.hairline { border: 0; border-top: 1px solid var(--border-hairline); }
+
+/* Eyebrow / label — uppercase, tracked (§3) */
+.eyebrow {
+  font-size: var(--step-small);
+  font-weight: 700;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------------- Type helpers ---------------- */
+.display {
+  font-size: var(--step-display);
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-display);
+}
+.h2 { font-size: var(--step-h2); letter-spacing: var(--track-h2); line-height: var(--lh-h2); }
+.h3 { font-size: var(--step-h3); letter-spacing: var(--track-h3); }
+.lead { font-size: var(--step-lead); line-height: 1.5; }
+.muted { color: var(--text-muted); }
+.secondary { color: var(--text-secondary); }
+
+/* ---------------- Accessibility ---------------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 1000;
+  background: var(--bg-inverse);
+  color: var(--text-on-inverse);
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  transition: top var(--dur-fast) var(--ease);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------------- Motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

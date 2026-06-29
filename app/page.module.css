@@ -1,0 +1,49 @@
+.positioning {
+  padding-block: clamp(3.5rem, 9vh, 7rem);
+}
+
+.rule { margin-bottom: 1.75rem; }
+
+.statement {
+  max-width: 24ch;
+  font-size: var(--step-h2);
+  letter-spacing: var(--track-h2);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.support {
+  margin-top: 1.5rem;
+  max-width: var(--maxw-prose);
+  font-size: var(--step-lead);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.path {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: var(--step-small);
+  letter-spacing: 0.02em;
+}
+.path span:first-child {
+  position: relative;
+  padding-bottom: 3px;
+  background-image: linear-gradient(var(--color-gold), var(--color-gold));
+  background-size: 0% 2px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur-fast) var(--ease);
+}
+.path:hover span:first-child { background-size: 100% 2px; }
+.arrow { color: var(--color-gold); transition: transform var(--dur-fast) var(--ease); }
+.path:hover .arrow { transform: translateX(3px); }

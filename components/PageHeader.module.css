@@ -1,0 +1,49 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 10vh, 7rem) clamp(2.5rem, 6vh, 4rem);
+}
+
+.shell {
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.ink {
+  background: var(--color-ink);
+  color: var(--text-on-ink);
+}
+
+.pattern { z-index: 0; }
+
+.inner { position: relative; z-index: 1; }
+
+.crumbs {
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+.ink .crumbs { color: color-mix(in srgb, var(--color-shell) 60%, transparent); }
+.crumb a:hover { color: var(--color-gold); }
+.sep { margin-inline: 0.5rem; opacity: 0.5; }
+
+.eyebrow {
+  font-size: var(--step-small);
+  font-weight: 700;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.ink .eyebrow { color: var(--color-gold); }
+
+.rule { margin-bottom: 1.5rem; }
+
+.title { max-width: 18ch; }
+
+.lead {
+  margin-top: 1.5rem;
+  max-width: var(--maxw-prose);
+  color: var(--text-secondary);
+}
+.ink .lead { color: color-mix(in srgb, var(--color-shell) 82%, transparent); }

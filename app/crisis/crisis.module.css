@@ -1,0 +1,57 @@
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-block);
+}
+
+.h2 { margin-top: 1.25rem; max-width: 16ch; }
+
+.lead {
+  margin-top: 1.25rem;
+  font-size: var(--step-lead);
+  color: var(--text-secondary);
+}
+
+.body {
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  max-width: var(--maxw-prose);
+}
+
+.caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.caps li {
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  position: relative;
+  padding-left: 0.9rem;
+}
+.caps li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+.cta { margin-top: 1.75rem; }
+
+.hotline { align-self: start; }
+
+.quizBand {
+  /* subtle elevation that works in both themes (no literal Shell) */
+  background: color-mix(in srgb, var(--text-primary) 4%, var(--bg-page));
+  border-block: 1px solid var(--border-hairline);
+  padding-block: var(--space-section);
+}
+
+@media (min-width: 920px) {
+  .split { grid-template-columns: 1.6fr 1fr; align-items: start; }
+}

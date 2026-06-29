@@ -1,0 +1,161 @@
+.quiz {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-block);
+  align-items: start;
+}
+
+/* ---- Questions ---- */
+.questions { border: 0; padding: 0; margin: 0; }
+
+.legend {
+  font-size: var(--step-small);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.row + .row { margin-top: 0.5rem; }
+.row:hover { border-color: var(--color-slate-2); }
+.rowOn { border-color: var(--text-primary); }
+.rowOn .qPrompt { color: var(--text-primary); }
+
+.checkbox {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  accent-color: var(--color-gold);
+  cursor: pointer;
+}
+
+.qText { display: flex; flex-direction: column; gap: 0.2rem; }
+.qPrompt {
+  font-size: var(--step-small);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.qTag {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---- Live result card ---- */
+.scoreCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-top: var(--rule-gold-height) solid var(--color-gold);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.scoreLabel {
+  font-size: var(--step-small);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.scoreValue { margin-top: 0.4rem; display: flex; align-items: baseline; }
+.scoreNum {
+  font-size: clamp(2.75rem, 7vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.scoreOf { font-size: var(--step-h3); color: var(--text-muted); font-weight: 700; }
+
+.meter {
+  height: var(--rule-gold-height);
+  background: var(--border-hairline);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+.meterFill {
+  height: 100%;
+  background: var(--color-gold);
+  transition: width var(--dur-slow) var(--ease);
+}
+
+.bandTitle { margin-top: 1.5rem; }
+.bandCopy {
+  margin-top: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.weak { margin-top: 0.85rem; font-size: var(--step-small); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+.routeLink { font-weight: 700; font-size: var(--step-small); }
+.routeLink:hover { color: var(--color-slate); }
+
+.textBtn {
+  display: block;
+  margin-top: 1.5rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: var(--step-small);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.textBtn:hover { color: var(--text-primary); }
+
+.privacy {
+  margin-top: 1.25rem;
+  font-size: var(--step-small);
+  color: var(--text-muted);
+}
+
+/* email form */
+.emailForm { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 1.25rem; }
+.emailInput {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-page);
+  padding: 0.5rem 0.75rem;
+  border-radius: 2px;
+  flex: 1;
+  min-width: 12rem;
+}
+.emailConsent { font-size: var(--step-small); color: var(--text-secondary); display: flex; gap: 0.35rem; align-items: center; }
+.emailSubmit {
+  background: var(--bg-inverse);
+  color: var(--text-on-inverse);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-weight: 700;
+  font-size: var(--step-small);
+  cursor: pointer;
+}
+.emailErr { color: #9b2c2c; font-size: var(--step-small); width: 100%; }
+.emailDone { margin-top: 1.25rem; font-weight: 700; }
+.hp { position: absolute; left: -9999px; }
+
+@media (min-width: 940px) {
+  .quiz { grid-template-columns: 1.3fr 1fr; }
+  .scoreCard { position: sticky; top: 96px; }
+}

@@ -1,0 +1,69 @@
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: var(--step-small);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+/* ---- link: left-growing underline ---- */
+.link { color: var(--text-primary); }
+.link .label { position: relative; padding-bottom: 3px; }
+.link .label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.link:hover .label::after { transform: scaleX(1); }
+.link .arrow { color: var(--color-gold); transition: transform var(--dur-fast) var(--ease); }
+.link:hover .arrow { transform: translateX(3px); }
+
+/* ---- bordered: thin Ink-bordered button ---- */
+.bordered {
+  border: 1px solid var(--text-primary);
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.bordered:hover { background: var(--bg-inverse); color: var(--text-on-inverse); }
+
+/* ---- gold: filled high-contrast control with gold disc arrow ---- */
+.gold {
+  background: var(--bg-inverse);
+  color: var(--text-on-inverse);
+  border-radius: 999px;
+  padding: 0.7rem 0.7rem 0.7rem 1.4rem;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.gold:hover { opacity: 0.88; }
+.gold .disc {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.gold:hover .disc { transform: translateX(3px); }
+
+/* ---- on Ink grounds ---- */
+.onInk.link { color: var(--color-shell); }
+.onInk.bordered {
+  border-color: color-mix(in srgb, var(--color-shell) 55%, transparent);
+  color: var(--color-shell);
+}
+.onInk.bordered:hover { background: var(--color-shell); color: var(--color-ink); }
+.onInk.gold { background: var(--color-shell); color: var(--color-ink); }
+.onInk.gold:hover { background: #fff; }

@@ -1,0 +1,203 @@
+.header {
+  width: 100%;
+  z-index: 100;
+  transition: background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+/* Over the home hero: fixed and overlaying the video. */
+.overHero {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* Internal pages: sticky, takes layout space. */
+.sticky {
+  position: sticky;
+  top: 0;
+}
+
+.transparent {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.solid {
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 76px;
+}
+
+.transparent .bar { min-height: 92px; }
+
+/* ---- Desktop nav ---- */
+.nav {
+  display: none;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-left: auto;
+}
+
+.navLink {
+  font-size: var(--step-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  position: relative;
+  display: inline-block;
+  padding: 0.25rem 0;
+  margin-right: 9px; /* room for the dot to sit after the word */
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.transparent .navLink { color: color-mix(in srgb, var(--color-shell) 85%, transparent); }
+
+/* Hover/active: a gold dot drops in after the word (replaces the underline). */
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  bottom: 0.72em;
+  margin-left: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  opacity: 0;
+  transform: translateY(-0.7em);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.navLink:hover { color: var(--text-primary); }
+.transparent .navLink:hover { color: var(--color-shell); }
+.navLink:hover::after,
+.navLink.active::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+.navLink.active { color: var(--text-primary); }
+.transparent .navLink.active { color: var(--color-shell); }
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink::after { transition: opacity var(--dur-fast) var(--ease); transform: none; }
+}
+
+/* ---- Actions ---- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.iconBtn {
+  background: transparent;
+  border: 0;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0.4rem;
+  border-radius: 4px;
+}
+.transparent .iconBtn { color: var(--color-shell); }
+
+.crisis {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--step-small);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.crisis span { color: var(--color-gold); transition: transform var(--dur-fast) var(--ease); }
+.crisis:hover { background: var(--bg-inverse); color: var(--text-on-inverse); }
+.crisis:hover span { transform: translateX(3px); }
+
+.transparent .crisis {
+  color: var(--color-shell);
+  border-color: color-mix(in srgb, var(--color-shell) 55%, transparent);
+}
+.transparent .crisis:hover { background: var(--color-shell); color: var(--color-ink); }
+
+.hamburger { display: grid; }
+
+@media (min-width: 880px) {
+  .nav { display: flex; }
+  .crisis { display: inline-flex; }
+  .hamburger { display: none; }
+}
+
+/* ---- Mobile overlay (Ink) ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: var(--color-ink);
+  color: var(--color-shell);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease),
+    visibility var(--dur-fast) var(--ease);
+}
+.overlayOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.overlayBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.overlayClose {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--color-shell) 35%, transparent);
+  color: var(--color-shell);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-size: var(--step-small);
+  cursor: pointer;
+}
+
+.overlayNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(2rem, 8vh, 5rem) var(--gutter);
+  max-width: var(--maxw-content);
+  margin-inline: auto;
+}
+
+.overlayLink {
+  font-size: clamp(2rem, 9vw, 3rem);
+  font-weight: 700;
+  letter-spacing: var(--track-display);
+  color: var(--color-shell);
+  padding: 0.4rem 0;
+}
+.overlayLink:hover { color: var(--color-gold-light); }
+.overlayActive { color: var(--color-gold); }
+
+.overlayCrisis {
+  margin-top: 1.5rem;
+  font-size: var(--step-lead);
+  font-weight: 700;
+  color: var(--color-shell);
+}
+.overlayCrisis span { color: var(--color-gold); }

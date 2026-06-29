@@ -1,0 +1,58 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.thumb { position: relative; overflow: hidden; }
+.thumb > div { transition: transform var(--dur-slow) var(--ease); }
+.card:hover .thumb > div { transform: scale(1.04); }
+
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  background: var(--color-shell);
+  color: var(--color-ink);
+}
+.video { background: var(--color-gold); }
+.inTheNews { background: var(--color-shell); }
+.article { background: var(--color-ink); color: var(--color-shell); }
+
+.play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  color: var(--color-shell);
+  opacity: 0.85;
+}
+
+.body { padding-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.meta {
+  font-size: var(--step-small);
+  color: var(--text-muted);
+}
+
+.title {
+  font-size: var(--step-h3);
+  letter-spacing: var(--track-h3);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.card:hover .title { color: var(--color-slate); }
+.ext { color: var(--color-gold); }
+
+.authors {
+  font-size: var(--step-small);
+  color: var(--text-secondary);
+}

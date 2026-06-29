@@ -1,0 +1,12 @@
+.section {
+  padding-block: clamp(2rem, 5vh, 3rem) var(--space-section);
+}
+
+.grid {
+  margin-top: 0;
+}
+
+.empty {
+  margin-top: var(--space-block);
+  max-width: var(--maxw-prose);
+}
