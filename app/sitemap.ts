@@ -1,9 +1,5 @@
 import type { MetadataRoute } from 'next';
-import {
-  getPeople,
-  getWork,
-  getInsights,
-} from '@/lib/content';
+import { getPeople, getInsights } from '@/lib/content';
 
 const BASE_URL = 'https://oystergroup.ca';
 const LAST_MODIFIED = new Date('2026-06-29');
@@ -21,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/services', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/crisis', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/crisis/readiness-quiz', changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/work', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/insights', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/contact', changeFrequency: 'yearly', priority: 0.6 },
     { path: '/careers', changeFrequency: 'monthly', priority: 0.6 },
@@ -45,13 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const workEntries: MetadataRoute.Sitemap = getWork().map((w) => ({
-    url: url(`/work/${w.slug}`),
-    lastModified: LAST_MODIFIED,
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }));
-
   const insightEntries: MetadataRoute.Sitemap = getInsights().map((i) => ({
     url: url(`/insights/${i.slug}`),
     lastModified: LAST_MODIFIED,
@@ -59,10 +47,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [
-    ...staticEntries,
-    ...peopleEntries,
-    ...workEntries,
-    ...insightEntries,
-  ];
+  return [...staticEntries, ...peopleEntries, ...insightEntries];
 }

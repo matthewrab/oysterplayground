@@ -16,11 +16,11 @@
 .email {
   display: block;
   margin-top: 0.6rem;
-  font-size: var(--step-h2);
-  letter-spacing: var(--track-h2);
+  font-size: var(--step-h3);
+  letter-spacing: var(--track-h3);
   font-weight: 700;
   color: var(--color-shell);
-  word-break: break-word;
+  overflow-wrap: anywhere; /* only breaks if it truly must — no ugly mid-word split */
 }
 .email:hover { color: var(--color-gold-light); }
 

@@ -61,13 +61,40 @@
   background: var(--color-gold);
   flex-shrink: 0;
 }
-.servicesLink {
-  display: inline-block;
-  margin-top: 1.5rem;
+.disciplineLink { transition: color var(--dur-fast) var(--ease); }
+.disciplineLink:hover { color: var(--color-slate); }
+
+/* Our principles */
+.principles {
+  padding-block: clamp(2.5rem, 6vh, 4rem);
+  border-top: 1px solid var(--border-hairline);
+}
+.principlesEyebrow {
   font-size: var(--step-small);
   font-weight: 700;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
-.servicesLink:hover { color: var(--color-slate); }
+.principlesRule { margin: 1.25rem 0; }
+.principlesTitle { margin-bottom: var(--space-block); }
+
+.principleGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.principle { max-width: 34ch; }
+.principleWord {
+  font-size: var(--step-h3);
+  letter-spacing: var(--track-h3);
+  font-weight: 700;
+}
+.principleBody {
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
 
 /* Team + close — tighter than the default section rhythm. */
 .team { padding-block: clamp(2.5rem, 6vh, 4rem); }
@@ -76,9 +103,14 @@
 .closeInner {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem 2rem;
+}
+.closeTitle { max-width: 18ch; }
+
+@media (min-width: 720px) {
+  .principleGrid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (min-width: 820px) {

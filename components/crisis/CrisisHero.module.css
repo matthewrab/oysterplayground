@@ -19,13 +19,16 @@
 
 .headline {
   color: var(--color-shell);
-  max-width: 22ch;
+  max-width: 24ch;
 }
 
-/* Inline rotator: the cycling word and the "?" sit together so the question
-   mark always hugs the word (it shifts with word length, never floats). */
+/* "Are you ready for a" always sits on its own line, so the cycling word below
+   keeps the headline a consistent height — no jump between short/long words. */
+.lineOne { display: block; }
+
+/* The cycling word and the "?" sit together (the ? always hugs the word). */
 .rotator {
-  display: inline;
+  display: inline-block;
   border-radius: 4px;
 }
 .rotator:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }

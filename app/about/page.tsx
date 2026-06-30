@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SectionHead from '@/components/SectionHead';
-import Statement from '@/components/brand/GoldDot';
+import Statement, { GoldDot } from '@/components/brand/GoldDot';
 import PeopleGrid from '@/components/people/PeopleGrid';
 import CTA from '@/components/ui/CTA';
-import { getPeople } from '@/lib/content';
+import { getPeople, getServices } from '@/lib/content';
 import styles from './about.module.css';
 
 export const metadata: Metadata = {
@@ -13,14 +13,15 @@ export const metadata: Metadata = {
     'Oyster Group drives narratives and protects reputations when it matters most — a strategic communications, government relations and crisis management firm founded by industry veterans.',
 };
 
-const DISCIPLINES = [
-  'Strategic communications',
-  'Government relations',
-  'Crisis management',
+const PRINCIPLES = [
+  { word: 'Strategic', body: 'Every move serves the outcome. We see around corners and plan three steps ahead.' },
+  { word: 'Discreet', body: 'We work behind the scenes, on the most sensitive matters. Confidence is quiet.' },
+  { word: 'Driven', body: 'We measure ourselves by results — reputations protected, narratives reshaped.' },
 ];
 
 export default function AboutPage() {
   const people = getPeople();
+  const services = getServices();
 
   return (
     <>
@@ -46,16 +47,21 @@ export default function AboutPage() {
             <div className={styles.disciplines}>
               <p className={styles.disciplinesLabel}>What we do</p>
               <ul>
-                {DISCIPLINES.map((d) => (
-                  <li key={d}>
+                {services.map((s) => (
+                  <li key={s.slug}>
                     <span className={styles.dot} aria-hidden="true" />
-                    {d}
+                    <Link href={`/services#${s.slug}`} className={styles.disciplineLink}>
+                      {s.title}
+                    </Link>
                   </li>
                 ))}
+                <li>
+                  <span className={styles.dot} aria-hidden="true" />
+                  <Link href="/services" className={styles.disciplineLink}>
+                    Explore our services <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
               </ul>
-              <Link href="/services" className={styles.servicesLink}>
-                Explore our services →
-              </Link>
             </div>
           </div>
         </div>
@@ -64,19 +70,40 @@ export default function AboutPage() {
       {/* Team — flat list, full colour, bios open in a pop-up */}
       <section id="team" className={styles.team}>
         <div className="container">
-          <SectionHead
-            eyebrow="The team"
-            title="Veterans of the highest-stakes moments."
-            intro="Select anyone to read their bio."
-          />
+          <SectionHead eyebrow="The team" title="Senior counsel with front-lines experience." />
           <PeopleGrid people={people} small fullColor />
+        </div>
+      </section>
+
+      {/* Our principles — gold dot closes each word */}
+      <section className={styles.principles}>
+        <div className="container">
+          <p className={styles.principlesEyebrow}>Our principles</p>
+          <h2 className={`h2 ${styles.principlesTitle}`}>
+            {PRINCIPLES.map((p) => (
+              <span key={p.word}>
+                {p.word}
+                <GoldDot />{' '}
+              </span>
+            ))}
+          </h2>
+          <div className={styles.principleGrid}>
+            {PRINCIPLES.map((p) => (
+              <div key={p.word} className={styles.principle}>
+                <h3 className={styles.principleWord}>{p.word}</h3>
+                <p className={styles.principleBody}>{p.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className={styles.close}>
         <div className="container">
           <div className={styles.closeInner}>
-            <SectionHead eyebrow="Work with us" title="Bring us in early." />
+            <h2 className={`h2 ${styles.closeTitle}`}>
+              <Statement>We’re ready when you are.</Statement>
+            </h2>
             <CTA href="/contact" variant="bordered">
               Get in touch
             </CTA>

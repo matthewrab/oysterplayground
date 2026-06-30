@@ -14,6 +14,21 @@ export const metadata: Metadata = {
     'Strategic communications, government relations, reputation management and crisis management — discreet, high-stakes counsel for Canada’s leaders across their most consequential moments.',
 };
 
+const SECTORS = [
+  'Financial services',
+  'Family offices',
+  'Law firms',
+  'Not-for-profits',
+  'Government agencies',
+  'Media',
+  'Energy sector',
+  'Home builders',
+  'Politicians',
+  'Retailers',
+  'Mining sector',
+  'Health care',
+];
+
 export default function ServicesPage() {
   const services = getServices();
   const work = getFeaturedWork().slice(0, 3);
@@ -39,8 +54,6 @@ export default function ServicesPage() {
             eyebrow="Selected work"
             title="What it looks like in practice."
             intro="Our work is discreet, so it’s anonymised by sector — but the outcomes speak plainly."
-            linkHref="/work"
-            linkLabel="View all work"
           />
           <div className="grid grid-3">
             {work.map((w, i) => (
@@ -52,13 +65,23 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className={styles.cta}>
+      {/* Who we work with */}
+      <section className={styles.sectors}>
         <div className="container">
           <SectionHead
-            eyebrow="Where to begin"
-            title="A conversation is the first step."
-            intro="Whether you are preparing for what’s around the corner or facing something already at your door, we’re ready to talk."
+            eyebrow="Who we work with"
+            title="Trusted across sectors."
+            intro="We advise leaders and organizations wherever the stakes run high."
           />
+          <ul className={styles.sectorList}>
+            {SECTORS.map((sector) => (
+              <li key={sector}>
+                <span className={styles.sectorDot} aria-hidden="true" />
+                {sector}
+              </li>
+            ))}
+            <li className={styles.sectorMore}>and more.</li>
+          </ul>
           <div className={styles.actions}>
             <CTA href="/contact" variant="bordered">
               Get in touch

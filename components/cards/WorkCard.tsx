@@ -1,11 +1,13 @@
-import Link from 'next/link';
 import { Thumb } from '../Media';
 import type { Work } from '@/lib/types';
 import styles from './WorkCard.module.css';
 
+/* Display-only proof card (the standalone /work pages were removed). Carries the
+   essentials itself: sector, headline, and the outcome. */
+
 export default function WorkCard({ item }: { item: Work }) {
   return (
-    <Link href={`/work/${item.slug}`} className={styles.card}>
+    <article className={styles.card}>
       <div className={styles.thumb}>
         <Thumb label={item.title} src={item.heroImage} ratio="16 / 11" />
       </div>
@@ -17,6 +19,6 @@ export default function WorkCard({ item }: { item: Work }) {
         <h3 className={styles.title}>{item.title}</h3>
         <p className={styles.outcome}>{item.outcome}</p>
       </div>
-    </Link>
+    </article>
   );
 }

@@ -5,11 +5,39 @@
   border-top: 1px solid var(--border-hairline);
 }
 
-.cta {
+.sectors {
   padding-block: clamp(2.5rem, 6vh, 4rem) clamp(3rem, 8vh, 5rem);
   border-top: 1px solid var(--border-hairline);
 }
 
-.actions {
-  margin-top: 1.5rem;
+.sectorList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 2rem;
+  max-width: 52rem;
+}
+.sectorList li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 700;
+  font-size: var(--step-body);
+}
+.sectorDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  flex-shrink: 0;
+}
+.sectorMore {
+  color: var(--text-muted);
+  font-weight: 400 !important;
+  font-style: italic;
+}
+
+.actions { margin-top: var(--space-block); }
+
+@media (min-width: 720px) {
+  .sectorList { grid-template-columns: repeat(3, 1fr); }
 }

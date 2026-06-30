@@ -1,60 +1,32 @@
-.layout {
+.section {
+  padding-block: clamp(2rem, 5vh, 3.25rem) clamp(3rem, 8vh, 5rem);
+}
+
+/* Email contacts — horizontal row of boxes. */
+.boxes {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-block);
-  align-items: start;
-}
-
-@media (min-width: 60rem) {
-  .layout {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
-  }
-}
-
-.formCol {
-  max-width: var(--maxw-prose);
-}
-
-.heading {
-  margin-bottom: var(--space-block);
-}
-
-.infoCol {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-block);
+  gap: 1.25rem;
 }
 
 .block {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(1.5rem, 3vw, 2rem);
 }
 
-.body {
-  font-size: var(--step-lead);
+.email {
+  font-size: var(--step-h3);
+  letter-spacing: var(--track-h3);
   font-weight: 700;
-}
-
-.link {
   color: var(--text-primary);
-  text-decoration: none;
-  border-bottom: 1px solid var(--border-hairline);
-  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-.link:hover {
-  border-color: var(--color-ink);
-}
-
-.inlineLink {
-  color: var(--text-secondary);
-  text-decoration: none;
+  overflow-wrap: anywhere;
   transition: color var(--dur-fast) var(--ease);
 }
-.inlineLink:hover {
-  color: var(--text-primary);
-}
+.email:hover { color: var(--color-slate); }
 
 .address {
   font-style: normal;
@@ -63,42 +35,6 @@
   line-height: 1.5;
 }
 
-.note {
-  color: var(--text-muted);
-  font-size: var(--step-small);
-}
-
-/* Crisis block — restrained gold left-border accent (§7A.12B). */
-.crisis {
-  background: var(--bg-surface);
-  border-left: var(--rule-gold-height) solid var(--color-gold);
-  padding: 1.25rem 1.4rem;
-  gap: 0.5rem;
-}
-
-.offices {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.office {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border-hairline);
-}
-.office:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.officeCity {
-  font-weight: 700;
-}
-
-.officeAddr {
-  color: var(--text-muted);
-  font-size: var(--step-small);
+@media (min-width: 760px) {
+  .boxes { grid-template-columns: repeat(3, 1fr); }
 }

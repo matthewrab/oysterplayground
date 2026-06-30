@@ -9,6 +9,8 @@
   border-bottom: 1px solid var(--border-hairline);
 }
 
+.noDivider.shell { border-bottom: 0; }
+
 .ink {
   background: var(--color-ink);
   color: var(--text-on-ink);

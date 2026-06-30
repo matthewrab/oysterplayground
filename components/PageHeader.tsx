@@ -17,6 +17,7 @@ export default function PageHeader({
   lead,
   ground = 'shell',
   pattern = false,
+  divider = true,
 }: {
   eyebrow?: string;
   title: string;
@@ -25,9 +26,15 @@ export default function PageHeader({
   /** Accepted for compatibility but no longer rendered (breadcrumbs removed). */
   crumbs?: Crumb[];
   pattern?: boolean;
+  /** Bottom hairline under the shell band. Set false to flow into the next section. */
+  divider?: boolean;
 }) {
   return (
-    <section className={`bleed ${styles.band} ${ground === 'ink' ? styles.ink : styles.shell}`}>
+    <section
+      className={`bleed ${styles.band} ${ground === 'ink' ? styles.ink : styles.shell} ${
+        divider ? '' : styles.noDivider
+      }`}
+    >
       {pattern && ground === 'ink' && <DotPattern className={styles.pattern} />}
       <div className={`container ${styles.inner}`}>
         {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}

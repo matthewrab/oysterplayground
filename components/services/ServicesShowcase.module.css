@@ -9,28 +9,30 @@
 
 .box {
   position: relative;
-  scroll-margin-top: 100px;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-top: var(--rule-gold-height) solid var(--color-gold);
   padding: clamp(1.75rem, 3.5vw, 2.75rem);
   display: flex;
   flex-direction: column;
+  transition: transform var(--dur-fast) var(--ease);
 }
+.box:hover { transform: translateY(-4px); }
+
+/* invisible anchor so /services#slug lands below the sticky header */
+.anchor { position: absolute; top: -100px; }
 
 .head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
 }
-.num {
-  font-size: var(--step-small);
-  font-weight: 700;
-  letter-spacing: var(--label-track);
-  color: var(--text-muted);
+.icon {
+  flex-shrink: 0;
+  color: var(--text-primary);
+  display: inline-flex;
 }
-.icon { color: var(--text-primary); }
 
 .title {
   font-size: var(--step-h3);
@@ -39,7 +41,7 @@
 }
 
 .summary {
-  margin-top: 0.85rem;
+  margin-top: 0;
   font-size: var(--step-lead);
   color: var(--text-primary);
   line-height: 1.45;

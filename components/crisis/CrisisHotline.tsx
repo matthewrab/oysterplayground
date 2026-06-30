@@ -17,8 +17,6 @@ export default function CrisisHotline({ crisis }: { crisis: SiteSettings['crisis
           {crisis.phone}
         </a>
       )}
-      <p className={styles.note}>{crisis.note}</p>
-      {crisis.hours && <p className={styles.hours}>{crisis.hours}</p>}
     </div>
   );
 }

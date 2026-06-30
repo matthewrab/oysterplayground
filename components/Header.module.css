@@ -28,6 +28,19 @@
   border-bottom: 1px solid var(--border-hairline);
 }
 
+/* On the home hero, the solid bar drops in from the top as you scroll past the
+   fold — a more dynamic reveal than a plain fade. */
+.overHero.solid {
+  animation: dropIn 360ms var(--ease);
+}
+@keyframes dropIn {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overHero.solid { animation: none; }
+}
+
 .bar {
   display: flex;
   align-items: center;

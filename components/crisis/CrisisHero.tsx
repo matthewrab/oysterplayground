@@ -37,7 +37,7 @@ export default function CrisisHero({
       <div className={`container ${styles.inner}`}>
         <p className={styles.eyebrow}>Crisis Management</p>
         <h1 className={`display ${styles.headline}`}>
-          Are you ready for a{' '}
+          <span className={styles.lineOne}>Are you ready for a</span>
           <span
             className={styles.rotator}
             onMouseEnter={() => setPaused(true)}
