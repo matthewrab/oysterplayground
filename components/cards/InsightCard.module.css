@@ -2,33 +2,27 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  gap: 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
+.card:hover { transform: translateY(-4px); border-color: var(--color-slate-2); }
 
-.thumb { position: relative; overflow: hidden; }
+/* Optional image (only when a real thumbnail exists) — breaks the card padding
+   to sit flush at the top edge. */
+.thumb {
+  position: relative;
+  overflow: hidden;
+  margin: calc(-1 * clamp(1.5rem, 3vw, 2rem));
+  margin-bottom: 0;
+}
 .thumb > div { transition: transform var(--dur-slow) var(--ease); }
 .card:hover .thumb > div { transform: scale(1.04); }
-
-.badge {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 2;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.6rem;
-  background: var(--color-shell);
-  color: var(--color-ink);
-}
-.video { background: var(--color-gold); }
-.inTheNews { background: var(--color-shell); }
-.article { background: var(--color-ink); color: var(--color-shell); }
-
 .play {
   position: absolute;
   inset: 0;
-  z-index: 1;
   display: grid;
   place-items: center;
   font-size: 1.5rem;
@@ -36,12 +30,29 @@
   opacity: 0.85;
 }
 
-.body { padding-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.body { display: flex; flex-direction: column; gap: 0.55rem; }
 
 .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
   font-size: var(--step-small);
   color: var(--text-muted);
 }
+/* Type tag — the one small colour cue. Gold for video (a media appearance),
+   ink chip for on-site articles, plain for outbound news. */
+.type {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.video { color: color-mix(in srgb, var(--color-gold) 62%, var(--text-primary)); }
+.article { color: var(--text-primary); }
+.inTheNews { color: var(--text-secondary); }
+.meta time::before,
+.outlet::before { content: '· '; color: var(--text-muted); }
 
 .title {
   font-size: var(--step-h3);
@@ -52,7 +63,15 @@
 .card:hover .title { color: var(--color-slate); }
 .ext { color: var(--color-gold); }
 
-.authors {
+.excerpt {
   font-size: var(--step-small);
   color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.authors {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: var(--step-small);
+  color: var(--text-muted);
 }

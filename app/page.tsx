@@ -25,11 +25,11 @@ export default function HomePage() {
       <section className={styles.intro}>
         <div className="container">
           <hr className={`gold-rule ${styles.rule}`} />
-          <p className={styles.statement}>
+          <h2 className={styles.statement}>
             <Statement>
               Oyster Group drives narratives and protects reputations when it matters most.
             </Statement>
-          </p>
+          </h2>
 
           <div className={styles.whatHead}>
             <p className={styles.eyebrow}>What we do</p>

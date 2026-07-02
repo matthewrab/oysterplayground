@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { Portrait } from '@/components/Media';
 import Prose from '@/components/Prose';
 import RelatedStrip from '@/components/RelatedStrip';
-import { TIER_LABELS } from '@/lib/types';
 import {
   getPeople,
   getPersonBySlug,
@@ -64,7 +63,6 @@ export default async function PersonPage({
               <Portrait name={person.name} src={person.portrait} fullColor />
             </div>
             <div className={styles.meta}>
-              <p className={styles.tier}>{TIER_LABELS[person.tier]}</p>
               <h1 className={styles.name}>{person.name}</h1>
               <p className={styles.role}>{person.role}</p>
               <hr className={`gold-rule ${styles.rule}`} />

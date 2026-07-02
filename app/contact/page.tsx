@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
+import CrisisHotline from '@/components/crisis/CrisisHotline';
 import { getSiteSettings } from '@/lib/content';
 import styles from './contact.module.css';
 
@@ -32,11 +33,8 @@ export default function ContactPage() {
               <address className={styles.address}>{s.general.address}</address>
             </div>
 
-            <div className={styles.block}>
-              <p className="eyebrow">In a crisis now</p>
-              <a className={styles.email} href={`mailto:${s.crisis.email}`}>
-                {s.crisis.email}
-              </a>
+            <div className={styles.crisisBlock}>
+              <CrisisHotline crisis={s.crisis} />
             </div>
 
             <div className={styles.block}>

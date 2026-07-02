@@ -27,7 +27,8 @@ export default function CrisisHero({
 
   useEffect(() => {
     if (!motion || paused) return;
-    const t = setInterval(() => setI((n) => (n + 1) % words.length), 1500);
+    // Composed pace — a slow, deliberate fade, not a quick pulse (§brief: calm).
+    const t = setInterval(() => setI((n) => (n + 1) % words.length), 2800);
     return () => clearInterval(t);
   }, [motion, paused, words.length]);
 
@@ -38,13 +39,13 @@ export default function CrisisHero({
         <p className={styles.eyebrow}>Crisis Management</p>
         <h1 className={`display ${styles.headline}`}>
           <span className={styles.lineOne}>Are you ready for a</span>
+          {/* Decorative rotator — hidden from assistive tech (the full sentence
+              is exposed below). Not focusable: a focusable aria-hidden element is
+              a WCAG trap. Pauses on hover so a reader can rest on a word. */}
           <span
             className={styles.rotator}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
-            tabIndex={0}
             aria-hidden="true"
           >
             <span key={i} className={styles.word}>
@@ -66,7 +67,7 @@ export default function CrisisHero({
 
         <div className={styles.actions}>
           <CTA href={`mailto:${crisisEmail}`} variant="gold" onInk external>
-            Call the crisis line
+            Reach the crisis line
           </CTA>
           <CTA href="#readiness-quiz" variant="link" onInk>
             Take the readiness quiz

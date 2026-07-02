@@ -3,6 +3,18 @@
   color: color-mix(in srgb, var(--color-shell) 60%, transparent);
 }
 
+/* Land acknowledgement — a quiet Canadian-market signal above the legal bar. */
+.land {
+  padding-block: 1.1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-shell) 12%, transparent);
+}
+.landText {
+  font-size: var(--step-small);
+  line-height: 1.55;
+  max-width: 68ch;
+  color: color-mix(in srgb, var(--color-shell) 52%, transparent);
+}
+
 .bar {
   display: flex;
   flex-wrap: wrap;

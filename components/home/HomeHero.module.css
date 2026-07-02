@@ -11,14 +11,16 @@
 
 .media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 
-/* YouTube embed can't object-fit, so size the iframe to fully cover the hero
-   by overscanning to a 16:9 box larger than the viewport and centering it. */
-.frame { position: absolute; inset: 0; }
+/* YouTube embed can't object-fit, so size the iframe to fully cover the hero by
+   overscanning to a 16:9 box larger than the viewport and centering it. The extra
+   scale() pushes YouTube's title bar and control chrome off-canvas so the
+   placeholder reads as clean footage (the real self-hosted loop won't need it). */
+.frame { position: absolute; inset: 0; overflow: hidden; }
 .video {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(1.35);
   width: max(100vw, 177.78vh);
   height: max(100vh, 56.25vw);
   border: 0;

@@ -1,17 +1,16 @@
 .card {
   display: flex;
   flex-direction: column;
+  gap: 1.25rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2rem);
   height: 100%;
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
+.card:hover { transform: translateY(-4px); border-color: var(--color-slate-2); }
 
-.thumb { overflow: hidden; }
-.thumb > div { transition: transform var(--dur-slow) var(--ease); }
-.card:hover .thumb > div { transform: scale(1.04); }
-
-.body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.top { display: flex; flex-direction: column; gap: 0.6rem; }
 
 .sector {
   font-size: var(--step-small);
@@ -31,4 +30,27 @@
   font-size: var(--step-small);
   color: var(--text-secondary);
   line-height: 1.55;
+}
+
+/* Result-as-statistic — the proof, in place of an image. */
+.metrics {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+}
+.metric { display: flex; flex-direction: column; gap: 0.2rem; }
+.metricValue {
+  font-size: var(--step-h2);
+  letter-spacing: var(--track-h2);
+  line-height: 1;
+  font-weight: 700;
+}
+.metricLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }

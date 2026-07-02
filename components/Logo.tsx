@@ -24,14 +24,17 @@ export default function Logo({
   href?: string | null;
   priority?: boolean;
 }) {
+  const width = Math.round(height * RATIO);
   const img = (
     <Image
       src={WORDMARK[variant]}
       alt="Oyster Group."
-      width={Math.round(height * RATIO)}
+      width={width}
       height={height}
       priority={priority}
-      style={{ height, width: 'auto' }}
+      // Set both dimensions (not width:auto) so next/image doesn't warn about a
+      // one-sided override; the ratio is already correct.
+      style={{ width, height }}
     />
   );
 

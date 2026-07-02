@@ -32,7 +32,7 @@ Team photos live in `public/people/<slug>.jpg`. To swap one, replace that file (
 | Insights | `app/insights/page.tsx` | Title + intro |
 | Careers | `app/careers/page.tsx` | The full invitation copy + the apply email |
 | Contact | `app/contact/page.tsx` | Title, lead, the General / Crisis / Careers blocks |
-| Legal | `app/privacy|terms|accessibility|modern-slavery/page.tsx` | Placeholder legal text |
+| Legal | `app/privacy|terms|accessibility/page.tsx` | Placeholder legal text |
 
 ## Giving design tweaks
 

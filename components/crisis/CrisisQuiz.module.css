@@ -109,6 +109,15 @@
 .routeLink { font-weight: 700; font-size: var(--step-small); }
 .routeLink:hover { color: var(--color-slate); }
 
+.briefingLink {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: var(--step-small);
+  color: var(--text-secondary);
+}
+.briefingLink span { color: var(--color-gold); }
+.briefingLink:hover { color: var(--text-primary); }
+
 .textBtn {
   display: block;
   margin-top: 1.5rem;

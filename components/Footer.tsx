@@ -17,6 +17,15 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
+      <div className={`container ${styles.land}`}>
+        <p className={styles.landText}>
+          Oyster Group works on the traditional territory of many nations, including the
+          Mississaugas of the Credit, the Anishnabeg, the Chippewa, the Haudenosaunee and the
+          Wendat peoples — land now home to many diverse First Nations, Inuit and Métis. Toronto is
+          covered by Treaty 13 with the Mississaugas of the Credit.
+        </p>
+      </div>
+
       <div className={`container ${styles.bar}`}>
         <p className={styles.copy}>© {year} Oyster Group</p>
 

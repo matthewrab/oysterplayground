@@ -75,7 +75,7 @@ The firm's stated principles (used on /about): **Strategic. Discreet. Driven.**
 
 **Dark mode:** `:root[data-theme="dark"]` flips only `--bg-page/-surface`, `--text-*`, `--border-hairline`, and the invertible `--bg-inverse`/`--text-on-inverse`. The fixed Ink "cover" surfaces (hero, crisis bands, footer, modals) use `--color-ink` directly and stay dark in both modes. **Never use literal `--color-shell`/`--color-paper` as a surface background** — it won't flip. Toggle lives in the footer; a no-FOUC boot script in `layout.tsx` sets the theme before paint.
 
-**Usage rules:** Slate is AAA on Shell (safe body). Slate-2 is label/accent only. Gold is accent only — never large gold fields, **never Ink type on a Gold field**. Page background is always Shell; Paper is for cards only.
+**Usage rules:** Slate is AAA on Shell (safe body). Slate-2 is label/accent only. Gold is accent only — never large gold fields, **never Ink type on a Gold field**. Gold is punctuation: aim for **one gold moment per surface** (service tiles are hairline, not gold-topped; long list bullets are slate, not gold). Page background is always Shell; Paper is for cards only. **Type is Arial only** (body + display) — the serif lives in the wordmark art, not the running type.
 
 ---
 
@@ -113,7 +113,7 @@ The real wordmark is a **high-contrast serif** ("Oyster Group." with the gold fu
 - **`/people/[slug]`:** canonical, indexable bio page (Person JSON-LD). No `/people` index — the team grid lives on `/about`.
 - **`/careers`:** exclusive invitation (no job listings) — "For those ready to tackle Canada's biggest problems." + What we look for / The work / Ready to join us? + `join@` email + EDI/AODA accessibility line.
 - **`/contact`:** "Ready when you are." + three horizontal email boxes (General · In a crisis now · Careers). No form.
-- **Legal/utility:** `/privacy`, `/terms`, `/accessibility`, `/modern-slavery`, custom `not-found`, `sitemap.xml`, `robots.txt`.
+- **Legal/utility:** `/privacy`, `/terms`, `/accessibility`, custom `not-found`, `sitemap.xml`, `robots.txt`.
 
 **Shared components:** `PageHeader` (Shell/Ink band, optional divider, gold-dot title), `SectionHead`, `Statement`/`GoldDot`, `DotPattern`, `Reveal` (IO scroll reveal), `CTA` (link / bordered / gold), `Prose`, `RelatedStrip`, cards (`WorkCard`, `InsightCard`), `PeopleGrid` (+ bio modal), `ServicesShowcase`, `CrisisHero/Hotline/Quiz`, `FilterBar`/`Pagination`, `ThemeProvider`/`ThemeToggle`, forms.
 

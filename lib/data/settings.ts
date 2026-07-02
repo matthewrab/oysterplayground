@@ -18,7 +18,6 @@ export const siteSettings: SiteSettings = {
         { label: 'About', href: '/about' },
         { label: 'Team', href: '/about#team' },
         { label: 'Careers', href: '/careers' },
-        { label: 'Offices', href: '/offices' },
       ],
     },
     {
@@ -26,7 +25,6 @@ export const siteSettings: SiteSettings = {
       links: [
         { label: 'Services', href: '/services' },
         { label: 'Crisis Management', href: '/crisis' },
-        { label: 'Selected work', href: '/work' },
         { label: 'Insights', href: '/insights' },
       ],
     },
@@ -43,7 +41,6 @@ export const siteSettings: SiteSettings = {
         { label: 'Privacy', href: '/privacy' },
         { label: 'Terms', href: '/terms' },
         { label: 'Accessibility', href: '/accessibility' },
-        { label: 'Modern slavery', href: '/modern-slavery' },
       ],
     },
   ],
@@ -72,14 +69,15 @@ export const siteSettings: SiteSettings = {
    the weakest area. Editor-tunable without a deploy. */
 
 export const crisisQuiz: CrisisQuiz = {
+  /* Institutional scenarios only. The word sits in bold gold display type, which
+     amplifies it — so these are kept sharp but not lurid (e.g. no "workplace
+     fatality"): the register is grave, not fear-marketing. */
   cyclingWords: [
     'lawsuit',
     'data breach',
-    'workplace fatality',
     'investigation',
     'leadership transition',
     'smear campaign',
-    'disaster',
     'class action',
   ],
   questions: [

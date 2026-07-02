@@ -1,4 +1,5 @@
 .card {
+  height: 100%;
   background: var(--color-ink);
   color: var(--text-on-ink);
   border: 1px solid var(--border-hairline);

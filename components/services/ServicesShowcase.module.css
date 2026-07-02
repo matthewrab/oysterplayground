@@ -7,17 +7,20 @@
   .grid { grid-template-columns: 1fr 1fr; }
 }
 
+/* Tiles are structural Paper cards with a hairline border only. Gold is not
+   repeated across the 2×2 grid (restraint — the PageHeader rule is the surface's
+   one gold moment); a thin gold top-edge reveals on hover as quiet punctuation. */
 .box {
   position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-top: var(--rule-gold-height) solid var(--color-gold);
+  border-top: var(--rule-gold-height) solid transparent;
   padding: clamp(1.75rem, 3.5vw, 2.75rem);
   display: flex;
   flex-direction: column;
-  transition: transform var(--dur-fast) var(--ease);
+  transition: transform var(--dur-fast) var(--ease), border-top-color var(--dur-fast) var(--ease);
 }
-.box:hover { transform: translateY(-4px); }
+.box:hover { transform: translateY(-4px); border-top-color: var(--color-gold); }
 
 /* invisible anchor so /services#slug lands below the sticky header */
 .anchor { position: absolute; top: -100px; }

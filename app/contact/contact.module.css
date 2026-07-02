@@ -18,6 +18,10 @@
   padding: clamp(1.5rem, 3vw, 2rem);
 }
 
+/* The crisis contact is the Ink hotline card (the emphasis in the row). */
+.crisisBlock { display: flex; }
+.crisisBlock > * { width: 100%; }
+
 .email {
   font-size: var(--step-h3);
   letter-spacing: var(--track-h3);

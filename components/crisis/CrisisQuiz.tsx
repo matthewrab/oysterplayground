@@ -116,6 +116,10 @@ export default function CrisisQuiz({
             </Link>
           </div>
 
+          <Link href="/insights/crisis-readiness-briefing-2026" className={styles.briefingLink}>
+            Or read The Crisis Readiness Briefing <span aria-hidden="true">→</span>
+          </Link>
+
           <EmailResult />
           <p className={styles.privacy}>
             Your answers stay on your device. We only see an email if you choose to share one.

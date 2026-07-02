@@ -75,22 +75,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Our principles — gold dot closes each word */}
+      {/* Our principles — each principle is one statement, closed by a gold dot.
+          (The words aren't repeated in a separate title — that was duplication.) */}
       <section className={styles.principles}>
         <div className="container">
           <p className={styles.principlesEyebrow}>Our principles</p>
-          <h2 className={`h2 ${styles.principlesTitle}`}>
-            {PRINCIPLES.map((p) => (
-              <span key={p.word}>
-                {p.word}
-                <GoldDot />{' '}
-              </span>
-            ))}
-          </h2>
           <div className={styles.principleGrid}>
             {PRINCIPLES.map((p) => (
               <div key={p.word} className={styles.principle}>
-                <h3 className={styles.principleWord}>{p.word}</h3>
+                <h3 className={styles.principleWord}>
+                  {p.word}
+                  <GoldDot />
+                </h3>
                 <p className={styles.principleBody}>{p.body}</p>
               </div>
             ))}

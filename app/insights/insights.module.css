@@ -10,3 +10,62 @@
   margin-top: var(--space-block);
   max-width: var(--maxw-prose);
 }
+
+/* ---- Masthead lead — the named flagship briefing ---- */
+.mastheadSection {
+  padding-block: clamp(2rem, 5vh, 3.25rem) 0;
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.masthead:hover { border-color: var(--color-slate-2); }
+
+.mastheadEyebrow {
+  font-size: var(--step-small);
+  font-weight: 700;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mastheadTitle {
+  margin-top: 1rem;
+  max-width: 18ch;
+}
+
+.mastheadExcerpt {
+  margin-top: 1.25rem;
+  font-size: var(--step-lead);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: var(--maxw-prose);
+}
+
+.mastheadCta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 700;
+}
+.mastheadCta span { color: var(--color-gold); transition: transform var(--dur-fast) var(--ease); display: inline-block; }
+.masthead:hover .mastheadCta span { transform: translateX(3px); }
+
+.mastheadMeta {
+  font-size: var(--step-small);
+  color: var(--text-muted);
+}
+
+@media (min-width: 860px) {
+  .masthead {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2.5rem;
+  }
+  .mastheadMeta { text-align: right; white-space: nowrap; }
+}

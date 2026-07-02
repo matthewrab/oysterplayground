@@ -75,9 +75,8 @@
   letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--text-muted);
+  margin-bottom: var(--space-block);
 }
-.principlesRule { margin: 1.25rem 0; }
-.principlesTitle { margin-bottom: var(--space-block); }
 
 .principleGrid {
   display: grid;
@@ -86,8 +85,9 @@
 }
 .principle { max-width: 34ch; }
 .principleWord {
-  font-size: var(--step-h3);
-  letter-spacing: var(--track-h3);
+  font-size: var(--step-h2);
+  letter-spacing: var(--track-h2);
+  line-height: var(--lh-h2);
   font-weight: 700;
 }
 .principleBody {

@@ -5,6 +5,27 @@ import type { Insight } from '../types';
 
 export const insights: Insight[] = [
   {
+    /* The flagship — Oyster's one named, recurring editorial property. Featured
+       as the masthead on /insights and promoted from the crisis quiz result.
+       This is the "annual briefing" that does more than a feed of hits. */
+    _id: 'insight.crisis-readiness-briefing-2026',
+    title: 'The Crisis Readiness Briefing',
+    slug: 'crisis-readiness-briefing-2026',
+    type: 'article',
+    date: '2026-06-25',
+    author: ['mike-van-soelen', 'amanda-galbraith'],
+    excerpt:
+      'Our annual read on how Canadian organizations are preparing — and failing to prepare — for their highest-stakes moments. What separates the ready from the exposed, drawn from a year on the front lines.',
+    body: [
+      'Every year we sit with boards, general counsel, and executives in the hours that decide a reputation. The pattern is consistent: the organizations that come through a crisis intact are rarely the ones with the thickest binder. They are the ones who rehearsed, who knew who would be in the room, and who had already decided what they stood for before the pressure arrived.',
+      'This year’s briefing distils what we saw across regulatory investigations, data breaches, contested transactions, and leadership transitions into a single question every leader should be able to answer: if the worst happened this afternoon, who decides, who speaks, and what do we actually know?',
+      'Three shifts defined the year. Speed compressed further — the first hour is now the first fifteen minutes. Scrutiny moved inside the organization, as employees became the most influential audience in a crisis. And silence grew more expensive, as the space a leader leaves empty is filled by someone else’s account.',
+      'The good news is that readiness is buildable, and cheaper than the alternative by an order of magnitude. The briefing closes with the short list of things worth doing before you need them — the same list we work through with clients who would rather never make the news.',
+    ],
+    sectorTags: ['Crisis', 'Preparedness'],
+    featured: true,
+  },
+  {
     _id: 'insight.power-and-politics-crisis-readiness',
     title: 'Mike Van Soelen on crisis readiness — CBC Power & Politics',
     slug: 'power-and-politics-crisis-readiness',
@@ -12,9 +33,7 @@ export const insights: Insight[] = [
     date: '2026-06-18',
     author: ['mike-van-soelen'],
     outlet: 'CBC Power & Politics',
-    externalUrl: 'https://www.cbc.ca/player/',
-    videoEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-    excerpt:
+    externalUrl: 'https://www.cbc.ca/player/',    excerpt:
       'Partner Mike Van Soelen joins the panel to discuss why most organizations discover their crisis gaps at the worst possible moment.',
     sectorTags: ['Crisis', 'Politics'],
     featured: true,
@@ -27,9 +46,7 @@ export const insights: Insight[] = [
     date: '2026-06-10',
     author: ['amanda-galbraith'],
     outlet: 'Newstalk 1010',
-    externalUrl: 'https://www.iheartradio.ca/newstalk-1010',
-    videoEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-    excerpt:
+    externalUrl: 'https://www.iheartradio.ca/newstalk-1010',    excerpt:
       'A conversation on how public figures and institutions protect — and rebuild — trust in a fragmented media environment.',
     sectorTags: ['Reputation', 'Media'],
     featured: true,
@@ -56,9 +73,7 @@ export const insights: Insight[] = [
     date: '2026-05-23',
     author: ['amanda-galbraith', 'steve-staley'],
     outlet: 'Global News Radio 640',
-    externalUrl: 'https://globalnews.ca/toronto/radio/',
-    videoEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-    excerpt:
+    externalUrl: 'https://globalnews.ca/toronto/radio/',    excerpt:
       'Our team breaks down the stories that moved — and the ones that will.',
     sectorTags: ['Media', 'Politics'],
     featured: false,
