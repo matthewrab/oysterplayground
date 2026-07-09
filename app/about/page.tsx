@@ -28,7 +28,6 @@ export default function AboutPage() {
       {/* Opening — the page title and the positioning statement, combined. */}
       <section className={styles.opening}>
         <div className="container">
-          <p className={styles.eyebrow}>About</p>
           <h1 className={`display ${styles.title}`}>
             <Statement>
               Oyster Group drives narratives and protects reputations when it matters most.
@@ -70,7 +69,7 @@ export default function AboutPage() {
       {/* Team — flat list, full colour, bios open in a pop-up */}
       <section id="team" className={styles.team}>
         <div className="container">
-          <SectionHead eyebrow="The team" title="Senior counsel with front-lines experience." />
+          <SectionHead title="Senior counsel with front-lines experience." />
           <PeopleGrid people={people} small fullColor />
         </div>
       </section>
@@ -79,7 +78,6 @@ export default function AboutPage() {
           (The words aren't repeated in a separate title — that was duplication.) */}
       <section className={styles.principles}>
         <div className="container">
-          <p className={styles.principlesEyebrow}>Our principles</p>
           <div className={styles.principleGrid}>
             {PRINCIPLES.map((p) => (
               <div key={p.word} className={styles.principle}>

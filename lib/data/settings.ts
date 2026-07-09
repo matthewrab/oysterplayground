@@ -8,8 +8,9 @@ export const siteSettings: SiteSettings = {
     { label: 'About', href: '/about' },
     { label: 'Services', href: '/services' },
     { label: 'Insights', href: '/insights' },
-    { label: 'Careers', href: '/careers' },
+    { label: 'Crisis', href: '/crisis' },
     { label: 'Contact', href: '/contact' },
+    { label: 'Careers', href: '/careers' },
   ],
   footerNav: [
     {

@@ -17,7 +17,7 @@ const PAGE_SIZE = 6;
 export const metadata: Metadata = {
   title: 'Insights',
   description:
-    'Where you’ll find Oyster Group — the Crisis Readiness Briefing, media appearances, op-eds, and posts from a team on the front lines of Canada’s most high-stakes issues.',
+    'Where you’ll find Oyster Group — the Oyster Group Expectations Report, media appearances, op-eds, and posts from a team on the front lines of Canada’s most high-stakes issues.',
 };
 
 export default async function Page({
@@ -44,7 +44,6 @@ export default async function Page({
   return (
     <>
       <PageHeader
-        eyebrow="Insights"
         title="Where you'll find us."
         lead="Our flagship briefing, media appearances, op-eds and external bylines, and posts from the team."
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights' }]}

@@ -117,7 +117,7 @@ export default function CrisisQuiz({
           </div>
 
           <Link href="/insights/crisis-readiness-briefing-2026" className={styles.briefingLink}>
-            Or read The Crisis Readiness Briefing <span aria-hidden="true">→</span>
+            Or read the Oyster Group Expectations Report <span aria-hidden="true">→</span>
           </Link>
 
           <EmailResult />

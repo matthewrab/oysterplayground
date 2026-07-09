@@ -28,6 +28,10 @@
   border-bottom: 1px solid var(--border-hairline);
 }
 
+/* Home, before any scroll: the header sits on the hero's own Shell ground,
+   so no dividing hairline — the bar and the cover read as one surface. */
+.header.noline { border-bottom-color: transparent; }
+
 /* On the home hero, the solid bar drops in from the top as you scroll past the
    fold — a more dynamic reveal than a plain fade. */
 .overHero.solid {
@@ -146,6 +150,26 @@
 
 .hamburger { display: grid; }
 
+/* Home: the crisis pill stays visible at every width (the Menu button is the
+   only other control in the bar). */
+.crisisAlways { display: inline-flex; }
+
+/* Home: single icon button, right of the crisis pill, opens the sidebar. */
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--text-primary);
+  border-radius: 999px;
+  padding: 0.5rem 0.65rem;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.menuBtn svg { width: 20px; height: 20px; }
+.menuBtn:hover { background: var(--bg-inverse); color: var(--text-on-inverse); }
+
 @media (min-width: 880px) {
   .nav { display: flex; }
   .crisis { display: inline-flex; }
@@ -214,3 +238,104 @@
   color: var(--color-shell);
 }
 .overlayCrisis span { color: var(--color-gold); }
+
+/* ---- Home menu: Ink sidebar from the right (§6) ---- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease), visibility var(--dur-fast) var(--ease);
+}
+.scrimOpen {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  width: min(26rem, 92vw);
+  background: var(--color-ink);
+  color: var(--color-shell);
+  border-left: 1px solid color-mix(in srgb, var(--color-shell) 14%, transparent);
+  padding: 0 clamp(1.5rem, 4vw, 2.5rem);
+  overflow-y: auto;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 360ms var(--ease), visibility 360ms var(--ease);
+}
+.sidebarOpen {
+  transform: none;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
+  .scrim { transition: none; }
+}
+
+.sidebarBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 76px;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-block: clamp(1.5rem, 6vh, 3rem);
+}
+
+/* The oystergroup.ca menu gesture, in the new system: each item set large
+   and bold. No colour highlight — instead the brand's gold dot drops in after
+   the word on hover, echoing the internal-page nav (.navLink::after). */
+.sidebarLink {
+  position: relative;
+  font-size: clamp(1.875rem, 3vw, 2.375rem);
+  font-weight: 700;
+  letter-spacing: var(--track-h2);
+  line-height: 1.15;
+  color: var(--color-shell);
+  padding: 0.5rem 0;
+}
+.sidebarLink :global(.gold-dot) {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-0.45em);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.sidebarLink:hover :global(.gold-dot),
+.sidebarLink:focus-visible :global(.gold-dot) {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebarLink :global(.gold-dot) {
+    transition: opacity var(--dur-fast) var(--ease);
+    transform: none;
+  }
+}
+
+/* Careers: set apart below a hairline as a smaller link with a gold arrow —
+   the treatment the crisis link used to carry. */
+.sidebarSecondary {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-shell) 18%, transparent);
+  font-size: var(--step-lead);
+  font-weight: 700;
+  color: var(--color-shell);
+}
+.sidebarSecondary span {
+  display: inline-block;
+  color: var(--color-gold);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.sidebarSecondary:hover span { transform: translateX(3px); }

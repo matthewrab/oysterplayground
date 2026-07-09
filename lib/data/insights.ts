@@ -9,7 +9,7 @@ export const insights: Insight[] = [
        as the masthead on /insights and promoted from the crisis quiz result.
        This is the "annual briefing" that does more than a feed of hits. */
     _id: 'insight.crisis-readiness-briefing-2026',
-    title: 'The Crisis Readiness Briefing',
+    title: 'Oyster Group Expectations Report',
     slug: 'crisis-readiness-briefing-2026',
     type: 'article',
     date: '2026-06-25',

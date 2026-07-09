@@ -15,7 +15,6 @@ export default function CareersPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Careers"
         title="For those ready to tackle Canada’s biggest problems."
         lead="Oyster Group is a bespoke group of experts ready to operate on the front-lines of complex, sensitive, and high-stakes issues. We only work with the best, because it is what our clients expect."
         divider={false}
@@ -25,7 +24,7 @@ export default function CareersPage() {
         <div className="container">
           <div className={styles.cols}>
             <div className={styles.col}>
-              <p className={styles.colLabel}>What we look for</p>
+              <h2 className={styles.colLabel}>What we look for</h2>
               <p className={styles.colBody}>
                 Judgment before credentials. People who read a situation quickly, hold a confidence
                 completely, and stay calm when the stakes are highest. Here, discretion isn’t a
@@ -33,7 +32,7 @@ export default function CareersPage() {
               </p>
             </div>
             <div className={styles.col}>
-              <p className={styles.colLabel}>The work</p>
+              <h2 className={styles.colLabel}>The work</h2>
               <p className={styles.colBody}>
                 You’ll advise prominent leaders through their most consequential moments — crises,
                 contested decisions, landmark announcements — alongside a senior team that expects
@@ -43,18 +42,16 @@ export default function CareersPage() {
           </div>
 
           <div className={styles.apply}>
-            <p className={styles.applyLabel}>Ready to join us?</p>
+            <h2 className={styles.applyLabel}>Ready to join us?</h2>
             <p className={styles.applyText}>
-              There may not be an opening today. If you believe you’d be the exception, write to us
-              — tell us about the high-stakes moments you’ve handled, and how. Every note is read in
-              confidence.
+              There may not be an opening today. If you believe you’d be the exception, write to us.
+              Every note is read in confidence.
             </p>
             <a href={`mailto:${s.careersEmail}`} className={styles.email}>
               {s.careersEmail}
             </a>
             <p className={styles.equity}>
-              Oyster Group welcomes applications from people of all backgrounds. Accommodations are
-              available on request at every stage of the process — just let us know what you need.
+              Oyster Group welcomes applications from people of all backgrounds.
             </p>
           </div>
         </div>

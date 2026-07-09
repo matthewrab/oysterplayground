@@ -16,10 +16,11 @@ export function useTheme() {
 /* Reads the theme that the inline boot script (in layout) already applied to
    <html data-theme>, keeps React state in sync, and persists changes. */
 export default function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+  // Dark is the site default (matches the boot script in layout.tsx).
+  const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
-    const current = (document.documentElement.dataset.theme as Theme) || 'light';
+    const current = (document.documentElement.dataset.theme as Theme) || 'dark';
     setTheme(current);
   }, []);
 

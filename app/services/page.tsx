@@ -36,7 +36,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="What we do"
         title="High-stakes counsel, end to end."
         lead="We advise Canada’s leaders across the full arc of their most consequential moments — shaping major announcements, winning contested decisions, protecting hard-won reputations, and taking command when a crisis hits."
       />
@@ -51,7 +50,6 @@ export default function ServicesPage() {
       <section className={styles.work}>
         <div className="container">
           <SectionHead
-            eyebrow="Selected work"
             title="What it looks like in practice."
             intro="Our work is discreet, so it’s anonymised by sector — but the outcomes speak plainly."
           />
@@ -69,7 +67,6 @@ export default function ServicesPage() {
       <section className={styles.sectors}>
         <div className="container">
           <SectionHead
-            eyebrow="Who we work with"
             title="Trusted across sectors."
             intro="We advise leaders and organizations wherever the stakes run high."
           />

@@ -1,5 +1,7 @@
 .section {
-  padding-block: clamp(2rem, 5vh, 3.25rem) clamp(3rem, 8vh, 5rem);
+  /* Pull the tiles up close under the header lead (no divider on this page). */
+  padding-block: 0 clamp(3rem, 8vh, 5rem);
+  margin-top: clamp(-2rem, -4vh, -1rem);
 }
 
 /* Email contacts — horizontal row of boxes. */

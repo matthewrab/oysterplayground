@@ -8,12 +8,15 @@ import { useTheme } from './theme/ThemeProvider';
 import type { NavLink } from '@/lib/types';
 import styles from './Header.module.css';
 
-/* Global header (§6, §2.3, §7A.5):
-   - Slim, minimal. Over the home hero it starts transparent with the
-     reversed logo, then turns solid Shell + ink logo after ~80px.
+/* Global header (§6):
+   - Slim, minimal. Sticky solid Shell on internal pages.
+   - Home: no inline links — a single "Menu" button (right of the crisis
+     pill) opens an Ink sidebar from the right with the primary nav set
+     large, each item closing on a gold dot. No hairline until scrolled.
+   - /alt (the preserved original video home): header overlays the hero,
+     transparent with the reversed logo, dropping in solid after ~80px.
    - Persistent "In crisis? →" affordance on every page.
-   - Mobile: full-screen Ink overlay, focus-trapped, Esc to close.
-   - Search overlay trigger. */
+   - Non-home mobile: hamburger → full-screen Ink overlay, focus-trapped. */
 
 export default function Header({
   nav,
@@ -24,26 +27,30 @@ export default function Header({
 }) {
   const pathname = usePathname();
   const { theme } = useTheme();
-  // The home video hero is the only surface the header overlays (§7.1).
-  const overHero = pathname === '/';
+  // The preserved video-hero home is the only surface the header overlays.
+  const overHero = pathname === '/alt';
+  const isHome = pathname === '/';
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!overHero) return;
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    if (!overHero && !isHome) return;
+    // Over the hero: drop in after the fold. Home: only used to reveal the
+    // hairline once the page is actually scrolled.
+    const threshold = overHero ? 80 : 8;
+    const onScroll = () => setScrolled(window.scrollY > threshold);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [overHero]);
+  }, [overHero, isHome]);
 
   // Close menu on route change.
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
 
-  // Mobile overlay: scroll lock, Esc, focus trap.
+  // Menu overlay/sidebar: scroll lock, Esc, focus trap.
   useEffect(() => {
     if (!menuOpen) return;
     document.body.style.overflow = 'hidden';
@@ -79,6 +86,11 @@ export default function Header({
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href);
 
+  // Home sidebar: the five primary links up top, Careers set apart at the
+  // bottom (the slot the crisis link used to hold).
+  const sidebarMain = nav.filter((l) => l.href !== '/careers');
+  const sidebarSecondary = nav.find((l) => l.href === '/careers');
+
   return (
     <>
       <header
@@ -86,74 +98,131 @@ export default function Header({
           styles.header,
           overHero ? styles.overHero : styles.sticky,
           solid ? styles.solid : styles.transparent,
+          isHome && !scrolled ? styles.noline : '',
         ].join(' ')}
         data-solid={solid}
       >
         <div className={`container ${styles.bar}`}>
           <Logo variant={logoVariant} height={44} priority />
 
-          <nav className={styles.nav} aria-label="Primary">
+          {!isHome && (
+            <nav className={styles.nav} aria-label="Primary">
+              {nav.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`${styles.navLink} ${isActive(link.href) ? styles.active : ''}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+
+          <div className={styles.actions}>
+            <Link
+              href={crisisHref}
+              className={`${styles.crisis} ${isHome ? styles.crisisAlways : ''}`}
+            >
+              In crisis? <span aria-hidden="true">→</span>
+            </Link>
+
+            {isHome ? (
+              <button
+                type="button"
+                className={styles.menuBtn}
+                aria-label="Open menu"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen(true)}
+              >
+                <MenuIcon />
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={`${styles.iconBtn} ${styles.hamburger}`}
+                aria-label="Open menu"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen(true)}
+              >
+                <MenuIcon />
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {isHome ? (
+        /* Home: Ink sidebar from the right (§6) */
+        <>
+          <div
+            className={`${styles.scrim} ${menuOpen ? styles.scrimOpen : ''}`}
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            ref={menuRef}
+            className={`${styles.sidebar} ${menuOpen ? styles.sidebarOpen : ''}`}
+            aria-hidden={!menuOpen}
+          >
+            <div className={styles.sidebarBar}>
+              <button
+                type="button"
+                className={styles.overlayClose}
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                Close
+              </button>
+            </div>
+            <nav className={styles.sidebarNav} aria-label="Primary">
+              {sidebarMain.map((link) => (
+                <Link key={link.href} href={link.href} className={styles.sidebarLink}>
+                  {link.label}
+                  <span className="gold-dot" aria-hidden="true">
+                    .
+                  </span>
+                </Link>
+              ))}
+              {sidebarSecondary && (
+                <Link href={sidebarSecondary.href} className={styles.sidebarSecondary}>
+                  {sidebarSecondary.label} <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </nav>
+          </div>
+        </>
+      ) : (
+        /* Non-home mobile: full-screen Ink overlay (§6) */
+        <div
+          ref={menuRef}
+          className={`${styles.overlay} ${menuOpen ? styles.overlayOpen : ''}`}
+          aria-hidden={!menuOpen}
+        >
+          <div className={`container ${styles.overlayBar}`}>
+            <Logo variant="reversed" height={44} href="/" />
+            <button
+              type="button"
+              className={styles.overlayClose}
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              Close
+            </button>
+          </div>
+          <nav className={styles.overlayNav} aria-label="Mobile">
             {nav.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`${styles.navLink} ${isActive(link.href) ? styles.active : ''}`}
+                className={`${styles.overlayLink} ${isActive(link.href) ? styles.overlayActive : ''}`}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-
-          <div className={styles.actions}>
-            <Link href={crisisHref} className={styles.crisis}>
-              In crisis? <span aria-hidden="true">→</span>
-            </Link>
-
-            <button
-              type="button"
-              className={`${styles.iconBtn} ${styles.hamburger}`}
-              aria-label="Open menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen(true)}
-            >
-              <MenuIcon />
-            </button>
-          </div>
         </div>
-      </header>
-
-      {/* Mobile full-screen overlay on Ink (§6) */}
-      <div
-        ref={menuRef}
-        className={`${styles.overlay} ${menuOpen ? styles.overlayOpen : ''}`}
-        aria-hidden={!menuOpen}
-      >
-        <div className={`container ${styles.overlayBar}`}>
-          <Logo variant="reversed" height={44} href="/" />
-          <button
-            type="button"
-            className={styles.overlayClose}
-            onClick={() => setMenuOpen(false)}
-            aria-label="Close menu"
-          >
-            Close
-          </button>
-        </div>
-        <nav className={styles.overlayNav} aria-label="Mobile">
-          {nav.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`${styles.overlayLink} ${isActive(link.href) ? styles.overlayActive : ''}`}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link href={crisisHref} className={styles.overlayCrisis}>
-            In crisis? <span aria-hidden="true">→</span>
-          </Link>
-        </nav>
-      </div>
+      )}
     </>
   );
 }

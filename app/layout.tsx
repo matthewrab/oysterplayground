@@ -6,7 +6,8 @@ import ThemeProvider from '@/components/theme/ThemeProvider';
 import { getSiteSettings } from '@/lib/content';
 
 // Applied before paint to avoid a flash of the wrong theme.
-const THEME_BOOT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();`;
+// Dark is the site default; an explicit user choice (footer toggle) wins.
+const THEME_BOOT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();`;
 
 const SITE_NAME = 'Oyster Group';
 const SITE_DESC =

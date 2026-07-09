@@ -1,0 +1,156 @@
+/* Home hero — "the editorial cover" (§7.1). Warm Shell ground instead of a
+   dark full-bleed video: the headline is set huge in Ink like a broadsheet
+   front page, and the footage plays inside a tall hairline-bordered panel on
+   the right, dot pattern off its corner. */
+
+.hero {
+  /* Semantic tokens so dark mode flips the ground correctly. */
+  background: var(--bg-page);
+  color: var(--text-primary);
+  padding-top: clamp(2.5rem, 6vh, 5rem);
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: stretch;
+}
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: min(78svh, 46rem);
+  }
+}
+
+/* ---------- Left: the typeset cover ---------- */
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.headline {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  letter-spacing: var(--track-display);
+  line-height: 0.98;
+  margin: 0 0 2rem;
+}
+
+/* Each line sits in an overflow-hidden mask; the inner span rises up into
+   view — typeset, not animated. */
+.lineMask {
+  display: block;
+  overflow: hidden;
+  /* A hair of extra room so descenders aren't clipped mid-reveal. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.lineInner {
+  display: block;
+  transform: translateY(115%);
+}
+.ready .lineInner {
+  transform: translateY(0);
+  transition: transform 900ms var(--ease);
+}
+.static .lineInner {
+  transform: none;
+  transition: none;
+}
+
+.lead {
+  font-size: var(--step-lead);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 38ch;
+  margin: 0 0 2.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+/* Lead + CTAs drift up after the headline lands. */
+.fadeUp {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.ready .fadeUp {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 800ms var(--ease), transform 800ms var(--ease);
+}
+.static .fadeUp {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* ---------- Right: the living photograph ---------- */
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-ink); /* fixed Ink "cover" surface — constant in dark mode */
+  border: 1px solid var(--border-hairline);
+  aspect-ratio: 4 / 5;
+  /* Wipe up into view like a plate being placed on the page. */
+  clip-path: inset(100% 0 0 0);
+}
+@media (min-width: 960px) {
+  .panel {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 30rem;
+  }
+}
+.ready .panel {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1100ms var(--ease) 250ms;
+}
+.static .panel {
+  clip-path: none;
+  transition: none;
+}
+
+/* Inner media wrapper is overscanned slightly so the scroll parallax never
+   exposes an edge. Transform is driven by rAF in the component. */
+.media {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.12);
+  will-change: transform;
+}
+
+/* 16:9 embed sized to cover the tall panel; extra scale pushes YouTube's
+   chrome off-canvas (same trick as the main hero). */
+.video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  min-width: 100%;
+  transform: translate(-50%, -50%) scale(1.4);
+  border: 0;
+  pointer-events: none;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink) url('/img/hero-poster.jpg') center / cover no-repeat;
+}
+
+/* Gold dot pattern bleeding off the panel's top-right — on the Ink/footage
+   ground only, per §5.1. */
+.pattern {
+  z-index: 1;
+  opacity: 0.9;
+}

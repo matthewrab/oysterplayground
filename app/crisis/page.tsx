@@ -74,7 +74,6 @@ export default function CrisisPage() {
       <section className={styles.approach}>
         <div className="container">
           <SectionHead
-            eyebrow="Our approach"
             title="How we take command."
             intro="Crises move fast. Our method is built to move faster — and to keep you steady while it does."
           />
@@ -95,7 +94,6 @@ export default function CrisisPage() {
       <section id="readiness-quiz" className={`bleed ${styles.quizBand}`}>
         <div className="container">
           <SectionHead
-            eyebrow="Readiness check"
             title="How prepared are you, really?"
             intro="Six quick questions. An honest read on your readiness — and where the gaps are. Two minutes, no account, answers stay on your device."
           />

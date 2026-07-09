@@ -16,7 +16,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
         title="Ready when you are."
         lead="We’re available on-call for your most pressing issues. Get in touch:"
         divider={false}

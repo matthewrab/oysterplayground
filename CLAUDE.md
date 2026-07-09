@@ -73,7 +73,7 @@ The firm's stated principles (used on /about): **Strategic. Discreet. Driven.**
 }
 ```
 
-**Dark mode:** `:root[data-theme="dark"]` flips only `--bg-page/-surface`, `--text-*`, `--border-hairline`, and the invertible `--bg-inverse`/`--text-on-inverse`. The fixed Ink "cover" surfaces (hero, crisis bands, footer, modals) use `--color-ink` directly and stay dark in both modes. **Never use literal `--color-shell`/`--color-paper` as a surface background** — it won't flip. Toggle lives in the footer; a no-FOUC boot script in `layout.tsx` sets the theme before paint.
+**Dark mode:** `:root[data-theme="dark"]` flips only `--bg-page/-surface`, `--text-*`, `--border-hairline`, and the invertible `--bg-inverse`/`--text-on-inverse`. The fixed Ink "cover" surfaces (crisis bands, footer, modals, the /alt video hero) use `--color-ink` directly and stay dark in both modes. **Never use literal `--color-shell`/`--color-paper` as a surface background** — it won't flip. **Dark is the site default** (no stored preference → dark); toggle lives in the footer; a no-FOUC boot script in `layout.tsx` sets the theme before paint.
 
 **Usage rules:** Slate is AAA on Shell (safe body). Slate-2 is label/accent only. Gold is accent only — never large gold fields, **never Ink type on a Gold field**. Gold is punctuation: aim for **one gold moment per surface** (service tiles are hairline, not gold-topped; long list bullets are slate, not gold). Page background is always Shell; Paper is for cards only. **Type is Arial only** (body + display) — the serif lives in the wordmark art, not the running type.
 
@@ -95,17 +95,19 @@ The real wordmark is a **high-contrast serif** ("Oyster Group." with the gold fu
 
 ## 6. Navigation
 
-- Top bar, slim, minimal. Wordmark left; links right: **About · Services · Insights · Careers · Contact**.
+- Top bar, slim, minimal. Wordmark left. Internal pages: links right: **About · Services · Insights · Crisis · Contact · Careers**.
+- **Home:** no inline links — an **icon menu button** (right of the crisis pill, all widths) opens an **Ink sidebar from the right** (focus-trapped, Esc/scrim to close): **About · Services · Insights · Crisis · Contact** set large + bold, each closing on a gold dot, with **Careers** set apart below a hairline. No header hairline until the page is scrolled.
 - Persistent **"In crisis? →"** button (Ink-bordered pill, gold arrow) on every page → `/crisis`. The one place Gold acts as wayfinding.
-- **Sticky** + solid Shell after scroll. On the home hero only, the header overlays the video (transparent → on scroll it **drops in** from the top).
-- Mobile: hamburger → full-screen Ink overlay, focus-trapped, Esc to close, reversed logo.
-- Footer is a single slim Ink bar: © · Privacy · Terms · Accessibility · "In a crisis →" (hidden on home) · LinkedIn mark · theme toggle.
+- **Sticky** + solid Shell after scroll. On the `/alt` video hero only, the header overlays the video (transparent → on scroll it **drops in** from the top).
+- Non-home mobile: hamburger → full-screen Ink overlay, focus-trapped, Esc to close, reversed logo.
+- Footer is a single slim Ink bar: © · Privacy · Terms · Accessibility · "In a crisis →" (hidden on home) · LinkedIn mark · theme toggle. (Land acknowledgement removed by client decision, July 2026.)
 
 ---
 
 ## 7. Pages (actual)
 
-- **`/` Home (T1):** full-bleed video hero (YouTube placeholder, Ink scrim, dynamic dot pattern, reversed wordmark, headline `Canada's High-Stakes Advisors.`) + **one** restrained section below: positioning statement + a "What we do" list of the four services → Services. (Deliberately not a long scroll.)
+- **`/` Home (T1):** the **"editorial cover"** — warm Shell (Ink in dark mode) ground; headline `Canada's / High-Stakes / Advisors.` set at broadsheet scale with a line-by-line mask-up reveal; lead "Discreet, trusted counsel for Canadian leaders facing their most consequential moments."; CTAs; the video contained in a tall hairline-bordered **panel** right (YouTube placeholder, dot pattern off its corner, gentle scroll parallax, wipes up on load). Below: **one** restrained section on the same 2-col grid — positioning statement left, the four services + All-services link right. (`components/home/EditorialHero.tsx`.)
+- **`/alt`:** the **preserved original home** (full-bleed video hero, Ink scrim, overlay header) — kept for comparison, noindexed, not linked from the nav.
 - **`/about` (T2):** opening combines the title + positioning statement + lede + a "what we do" service-bullet column; **The team** (flat, full-colour small tiles — bios open in a **modal**, with canonical indexable pages at `/people/[slug]`); **Our principles** (Strategic. Discreet. Driven.); close CTA "We're ready when you are."
 - **`/services`:** PageHeader; four service **tiles** (icon + title, full inline description, sub-capability chips, `Service`/`ItemList` JSON-LD; anchorable `#slug`); **Selected work** (anonymised, display-only proof cards); **Who we work with** (sector list); CTA.
 - **`/crisis` (flagship):** cycling-word hero ("Are you ready for a [lawsuit · data breach · …]?", calm fade, reduced-motion safe); intro + **hotline** (email only, restrained Ink card); **Our approach** (connected gold-dot **timeline**, reveals in sequence); **readiness quiz**. Standalone quiz at `/crisis/readiness-quiz`.
@@ -165,6 +167,8 @@ The real wordmark is a **high-contrast serif** ("Oyster Group." with the gold fu
 - **Removed routes:** `/work` (+detail), `/services/[slug]`, `/people` index, `/offices`, `/search`, `/about/values`, `/about/social-impact`. Service depth lives in the tiles; team lives on /about; bios have canonical `/people/[slug]`.
 - Imagery all full colour (duotone retired). Hero gold dot kept; home eyebrow removed.
 - Nav: Crisis removed from top bar (the "In crisis?" button covers it). Theme toggle in footer.
+- **Home = "editorial cover" hero** (July 2026): Shell-ground broadsheet headline + contained video panel replaced the full-bleed video hero; the original is preserved at `/alt` (noindexed). Home nav = Menu pill → Ink sidebar (oystergroup.ca-style items with gold dots).
+- **Dark mode is the default**; land acknowledgement removed from the footer.
 - French (fr-CA) deferred; architecture stays locale-ready.
 
 **Open placeholders to supply:**
