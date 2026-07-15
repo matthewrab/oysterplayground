@@ -48,6 +48,14 @@ export default function ServiceIcon({ name }: { name: string }) {
           <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
         </svg>
       );
+    case 'mic': // Media Training & Coaching
+      return (
+        <svg {...COMMON}>
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M6 11a6 6 0 0 0 12 0" />
+          <path d="M12 17v4M9 21h6" />
+        </svg>
+      );
     default:
       return (
         <svg {...COMMON}>

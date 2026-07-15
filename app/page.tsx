@@ -14,6 +14,7 @@ const TAGLINES: Record<string, string> = {
   'corporate-communications': 'Your biggest moments, in a safe pair of hands.',
   'government-advocacy': 'Building the public support that moves decisions.',
   'reputation-management': 'Manage, repair, and enhance your reputation.',
+  'media-training-and-coaching': 'Clear, credible, and in command when the cameras roll.',
 };
 
 export default function HomePage() {

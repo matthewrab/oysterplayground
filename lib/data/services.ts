@@ -1,8 +1,9 @@
 import type { Service } from '../types';
 
 /* Service names + descriptions + sub-capabilities are real copy (§7.3).
-   Media Training is woven into Corporate Communications and Reputation
-   Management per the launch-scope decision (not a standalone 5th service). */
+   Media Training & Coaching is now a standalone fifth service (reversing the
+   earlier fold-in decision), while Corporate Communications and Reputation
+   Management still touch it as part of their broader remit. */
 
 export const services: Service[] = [
   {
@@ -43,7 +44,6 @@ export const services: Service[] = [
       'Major Announcements',
       'Collective Bargaining',
       'Business Disputes',
-      'Media Training & Coaching',
     ],
     order: 2,
     relatedWork: ['financial-services-merger'],
@@ -92,6 +92,28 @@ export const services: Service[] = [
     order: 4,
     relatedWork: ['professional-sports-reputation'],
     relatedPeople: ['amanda-galbraith', 'michael-cooke', 'charlsie-agro'],
+    featuredOnHome: true,
+  },
+  {
+    _id: 'service.media-training-and-coaching',
+    title: 'Media Training & Coaching',
+    slug: 'media-training-and-coaching',
+    summary:
+      'We prepare leaders to perform when the cameras roll — sharpening the message and steadying the messenger before it matters most.',
+    body: [
+      'The sharpest strategy fails if the spokesperson falters. We train executives and their teams to stay clear, credible, and in command — in interviews, at the podium, and under hostile questioning.',
+      'From mock interviews to on-camera coaching, we build the message discipline and presence that hold up when the stakes are highest.',
+    ],
+    icon: 'mic',
+    subCapabilities: [
+      'Media & interview training',
+      'On-camera coaching',
+      'Spokesperson preparation',
+      'Message discipline',
+      'Hostile-question drills',
+    ],
+    order: 5,
+    relatedPeople: ['amanda-galbraith', 'charlsie-agro'],
     featuredOnHome: true,
   },
 ];
