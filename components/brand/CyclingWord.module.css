@@ -1,0 +1,17 @@
+/* Matches the proven values from components/crisis/CrisisHero.module.css —
+   a calm fade + slight upward slide, not a quick pulse. */
+.word {
+  color: var(--color-gold);
+  white-space: nowrap;
+  display: inline-block;
+  animation: swap 300ms var(--ease);
+}
+
+@keyframes swap {
+  from { opacity: 0; transform: translateY(0.25em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word { animation: none; }
+}

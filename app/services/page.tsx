@@ -36,7 +36,8 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        title="High-stakes counsel, end to end."
+        title="We lead on"
+        cyclingWords={services.map((s) => s.title)}
         lead="We advise Canada’s leaders across the full arc of their most consequential moments — shaping major announcements, winning contested decisions, protecting hard-won reputations, and taking command when a crisis hits."
       />
 

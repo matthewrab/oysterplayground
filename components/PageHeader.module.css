@@ -43,6 +43,12 @@
 
 .title { max-width: 18ch; }
 
+/* Keeps the cycling word and its trailing gold-dot period as one unbreakable
+   unit, so the period can never be orphaned onto its own line. inline-block
+   alone only stops the PARENT from breaking through this box — nowrap is
+   what stops the word and the dot from splitting from each other inside it. */
+.cyclingLine { display: inline-block; white-space: nowrap; }
+
 .lead {
   margin-top: 1.5rem;
   max-width: var(--maxw-prose);
