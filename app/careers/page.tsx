@@ -17,6 +17,7 @@ export default function CareersPage() {
       <PageHeader
         title="For those ready to tackle Canada’s biggest problems."
         lead="Oyster Group is a bespoke group of experts ready to operate on the front-lines of complex, sensitive, and high-stakes issues. We only work with the best, because it is what our clients expect."
+        ground="ink"
         divider={false}
       />
 
