@@ -218,6 +218,14 @@ ul, ol { list-style: none; padding: 0; }
 }
 .skip-link:focus { top: 1rem; }
 
+/* ---------------- Intro splash gates ----------------
+   INTRO_BOOT (layout.tsx) sets html[data-intro] pre-paint. "play" locks scroll
+   while the splash runs; "done" hides the overlay before hydration on repeat /
+   reduced-motion visits (the component then unmounts itself). The scroll lock
+   lifts as soon as the splash flips to "expanding". */
+html[data-intro='play'] { overflow: hidden; }
+html[data-intro='done'] .intro-overlay { display: none; }
+
 /* ---------------- Motion ---------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

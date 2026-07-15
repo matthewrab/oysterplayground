@@ -55,6 +55,26 @@
 
 .transparent .bar { min-height: 92px; }
 
+/* Wraps the wordmark so the intro-splash anchor can be positioned over the
+   PNG's printed gold period. */
+.logoWrap { position: relative; display: inline-flex; }
+
+/* Invisible measurement anchor at the printed period's centre (0.971, 0.838 of
+   the wordmark art; ~5.7% wide). No paint — it only provides a rect for the
+   intro splash's gold field to fly to. */
+.navLogoDot {
+  position: absolute;
+  left: 97.1%;
+  top: 83.8%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ---- Desktop nav ---- */
 .nav {
   display: none;

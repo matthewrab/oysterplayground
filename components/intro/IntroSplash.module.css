@@ -1,0 +1,48 @@
+/* Intro splash — a fixed Ink "cover" surface (§3), dark in both themes so the
+   recoloured (Shell) wordmark and gold dot always read correctly. The overlay
+   is decorative: aria-hidden, no focusable children. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;                 /* clips the wordmark as it scales up */
+  background: var(--color-ink);     /* constant Ink cover — never flips */
+}
+
+/* The Lottie draws its SVG in here. Sized like the original loader (max 500px),
+   nudged up a touch so it sits optically centred. */
+.wordmark {
+  width: min(70vw, 500px);
+  transform-origin: center;
+  will-change: transform;
+  margin-bottom: 4vh;
+}
+
+.wordmark :global(svg) {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The solid gold field the expanded dot hands off to, then flies to the header.
+   It's a CIRCLE (square + 50% radius) so shrinking is a single uniform scale
+   and it never distorts. Sized/positioned in JS. Gold is constant in both
+   themes. Hidden until the expand completes. */
+.gold {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: var(--color-gold);
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+/* If motion is reduced the overlay never mounts (INTRO_BOOT sets data-intro
+   to "done" pre-paint), but keep a belt-and-braces static state just in case. */
+@media (prefers-reduced-motion: reduce) {
+  .overlay { display: none; }
+}

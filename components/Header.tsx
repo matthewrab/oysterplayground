@@ -103,7 +103,13 @@ export default function Header({
         data-solid={solid}
       >
         <div className={`container ${styles.bar}`}>
-          <Logo variant={logoVariant} height={44} priority />
+          <span className={styles.logoWrap}>
+            <Logo variant={logoVariant} height={44} priority />
+            {/* Invisible anchor over the wordmark's printed gold period — the
+                intro splash's gold field lands here (measured via
+                getBoundingClientRect). Centroid from the PNG art: (0.971, 0.838). */}
+            <span className={styles.navLogoDot} data-nav-logo-dot aria-hidden="true" />
+          </span>
 
           {!isHome && (
             <nav className={styles.nav} aria-label="Primary">

@@ -34,8 +34,18 @@ export default function EditorialHero() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setMode(reduced ? 'static' : 'animate');
     if (reduced) return;
-    // A short timeout (not rAF — paused in background tabs) so the hidden
-    // initial state paints before the transitions start.
+
+    // If the intro splash is playing, hold the reveal until it signals the gold
+    // is clearing (its "0.55s into the shrink" cue) so the headline rises as one
+    // continuous motion rather than finishing hidden behind the overlay.
+    if (document.documentElement.dataset.intro === 'play') {
+      const onCue = () => setReady(true);
+      window.addEventListener('oyster:intro-hero', onCue, { once: true });
+      return () => window.removeEventListener('oyster:intro-hero', onCue);
+    }
+
+    // No intro (repeat visit / other): a short timeout (not rAF — paused in
+    // background tabs) so the hidden initial state paints before transitions.
     const t = setTimeout(() => setReady(true), 60);
     return () => clearTimeout(t);
   }, []);
