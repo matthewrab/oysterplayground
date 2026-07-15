@@ -76,7 +76,7 @@ export default function AboutPage() {
 
       {/* Our principles — each principle is one statement, closed by a gold dot.
           (The words aren't repeated in a separate title — that was duplication.) */}
-      <section className={styles.principles}>
+      <section className={`${styles.principles} hairline-dot`}>
         <div className="container">
           <div className={styles.principleGrid}>
             {PRINCIPLES.map((p) => (
