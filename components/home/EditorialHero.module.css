@@ -99,7 +99,9 @@
   overflow: hidden;
   background: var(--color-ink); /* fixed Ink "cover" surface — constant in dark mode */
   border: 1px solid var(--border-hairline);
-  aspect-ratio: 4 / 5;
+  /* On phones the footage is a compact, minimal supporting strip — a short
+     landscape band, not a tall portrait block that dominates the fold. */
+  aspect-ratio: 16 / 9;
   /* Wipe up into view like a plate being placed on the page. */
   clip-path: inset(100% 0 0 0);
 }
